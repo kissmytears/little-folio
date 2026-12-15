@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>西贝·预制菜风波 | 公关翻车深度剖析 · 打印特辑</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #faf7f2;
+            font-family: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
+            color: #2b241f;
+            line-height: 1.55;
+        }
+
+        .magazine {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 2rem 4rem;
+            background: #fefcf8;
+            position: relative;
+        }
+
+        /* 印刷优化：统一背景色，确保精确分页 */
+        @media print {
+            body, .magazine {
+                background: #fefcf8 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                color-adjust: exact;
+            }
+            .magazine {
+                max-width: 100%;
+                padding: 0.6in;
+                margin: 0;
+                box-shadow: none;
+            }
+            /* 第一页整体禁止分页断裂 */
+            .first-page-group {
+                page-break-inside: avoid;
+                break-inside: avoid;
+                page-break-after: avoid;
+            }
+            .three-cuts, .cut-card, .principle-item, .timeline-stat-grid, .insight-wrap {
+                page-break-inside: avoid;
+            }
+            h2, h3 {
+                page-break-after: avoid;
+            }
+        }
+
+        /* 装饰花纹（仅屏幕） */
+        .magazine::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background-image: 
+                repeating-linear-gradient(45deg, rgba(0,0,0,0.008) 0px, rgba(0,0,0,0.008) 2px, transparent 2px, transparent 8px),
+                radial-gradient(circle at 15% 30%, rgba(90, 70, 50, 0.02) 1px, transparent 1px);
+            background-size: 20px 20px, 35px 35px;
+            z-index: 0;
+        }
+
+        .deco-line {
+            width: 100%;
+            height: 1px;
+            background: #d9cfc0;
+            margin: 2rem 0;
+        }
+        .deco-line-thin {
+            width: 60px;
+            height: 1px;
+            background: #c9b79f;
+            margin: 1rem auto 0.8rem auto;
+        }
+        .deco-diamond {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: #b28b5e;
+            transform: rotate(45deg);
+            margin: 0 0.6rem 0 0;
+            vertical-align: middle;
+        }
+
+        /* 标题区 */
+        .hero {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid #e6dfd7;
+            padding-bottom: 2rem;
+            position: relative;
+        }
+        .hero-sup {
+            letter-spacing: 4px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #9b7f66;
+            font-weight: 400;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 0.75rem;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #2c241e;
+            margin: 0.25rem 0 0.5rem;
+            line-height: 1.2;
+        }
+        .hero-sub {
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+            color: #7b6b5c;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        .hero-quote {
+            max-width: 580px;
+            margin: 1.5rem auto 0;
+            font-size: 1.05rem;
+            font-style: italic;
+            color: #5f4c3b;
+            border-left: 2px solid #cfbcab;
+            padding-left: 1.2rem;
+            text-align: left;
+        }
+
+        /* 章节通用 */
+        section {
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 2;
+        }
+        .section-header {
+            margin-bottom: 1.8rem;
+        }
+        .section-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #9b846b;
+            margin-bottom: 0.5rem;
+        }
+        .section-meta .line {
+            flex: 0 0 30px;
+            height: 1px;
+            background: #d4c5b6;
+        }
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            color: #2e251f;
+            margin-bottom: 0.35rem;
+        }
+        .section-header h2 i {
+            font-weight: 300;
+            font-size: 2rem;
+            color: #b28b5e;
+        }
+        .section-en {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            color: #b9a48e;
+            letter-spacing: 1px;
+            margin-top: 0.2rem;
+        }
+
+        /* 双栏背景 */
+        .context-text {
+            font-size: 1.05rem;
+            color: #3b322b;
+            columns: 2;
+            column-gap: 2rem;
+            margin-top: 0.75rem;
+        }
+        .context-text p {
+            margin-bottom: 1rem;
+            break-inside: avoid;
+        }
+        @media (max-width: 760px) {
+            .context-text { columns: 1; }
+        }
+        .highlight-stat {
+            background: #f6f0ea;
+            padding: 0.1rem 0.3rem;
+            font-weight: 500;
+        }
+
+        /* 三刀卡片 */
+        .three-cuts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            margin-top: 1rem;
+        }
+        .cut-card {
+            border-top: 2px solid #e6dbd0;
+            padding: 1.4rem 0.8rem 0.8rem 0.8rem;
+        }
+        .cut-number {
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            color: #b28b5e;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .cut-number .diamond-bullet {
+            width: 6px;
+            height: 6px;
+            background: #b28b5e;
+            transform: rotate(45deg);
+            display: inline-block;
+        }
+        .cut-card h3 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #392f28;
+        }
+        .cut-card h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #9f8468;
+            margin: 0.5rem 0 0.3rem;
+        }
+        .cut-card p {
+            font-size: 0.95rem;
+            line-height: 1.45;
+            margin-bottom: 0.6rem;
+            color: #4f4239;
+        }
+        .cut-consequence {
+            background: #faf4ef;
+            padding: 0.4rem 0.8rem;
+            margin-top: 0.8rem;
+            border-left: 2px solid #cfb594;
+            font-size: 0.85rem;
+            color: #614d3b;
+        }
+
+        /* 5S 原则 */
+        .principles-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+        .principle-item {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            border-bottom: 1px solid #ece3db;
+            padding-bottom: 1.4rem;
+        }
+        .principle-letter {
+            flex: 0 0 90px;
+            font-size: 2.2rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            color: #d8caba;
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+        .principle-content {
+            flex: 1;
+        }
+        .principle-content h3 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 0.2rem;
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+        .principle-status {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            background: #efe5dc;
+            padding: 0.15rem 0.6rem;
+            letter-spacing: 1px;
+            color: #896b4c;
+        }
+        .principle-content p {
+            margin-top: 0.25rem;
+            color: #4b3d33;
+            font-size: 0.98rem;
+            line-height: 1.5;
+        }
+        .analysis-detail {
+            font-size: 0.92rem;
+            border-left: 2px solid #e2cfbc;
+            padding-left: 0.9rem;
+            margin-top: 0.6rem;
+            color: #5f4d3b;
+        }
+
+        /* 第四部分 */
+        .timeline-stat-grid {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .stat-card {
+            background: #fcf9f5;
+            padding: 1.5rem 1.8rem;
+            border: 1px solid #ede3d8;
+            flex: 1;
+            min-width: 240px;
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 600;
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1;
+            color: #b45f3b;
+        }
+        .stat-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #8f775e;
+            border-bottom: 1px solid #e2d5c8;
+            display: inline-block;
+            margin: 0.5rem 0 0.8rem;
+            padding-bottom: 4px;
+        }
+        .stat-desc {
+            font-size: 0.85rem;
+            color: #5a4a38;
+        }
+        .insight-line {
+            font-size: 0.85rem;
+            border-left: 2px solid #d9caba;
+            padding-left: 1rem;
+            margin: 1rem 0 0;
+            color: #7c6852;
+        }
+        .emotion-evolution h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            border-bottom: 1px solid #e9dfd5;
+            display: inline-block;
+            padding-bottom: 4px;
+            margin-bottom: 1rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .phase-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+        .phase-item {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            border-bottom: 1px dashed #f0e5dc;
+            padding-bottom: 0.6rem;
+        }
+        .phase-date {
+            min-width: 70px;
+            font-weight: 500;
+            font-size: 0.75rem;
+            color: #b9673c;
+            font-family: 'Inter', sans-serif;
+        }
+        .phase-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .phase-desc {
+            font-size: 0.8rem;
+            color: #6a5a48;
+            margin-top: 2px;
+        }
+        .timeline-horizontal {
+            margin: 1.5rem 0 1rem;
+            position: relative;
+            padding: 1rem 0 0.8rem;
+        }
+        .timeline-track {
+            position: relative;
+            height: 2px;
+            background: #e1d3c6;
+            margin: 0 0.5rem;
+        }
+        .timeline-nodes {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            top: -9px;
+            flex-wrap: nowrap;
+        }
+        .timeline-node {
+            text-align: center;
+            flex: 1;
+            min-width: 0;
+        }
+        .node-marker {
+            width: 10px;
+            height: 10px;
+            background: #c5aa8b;
+            border-radius: 50%;
+            margin: 0 auto 0.5rem;
+        }
+        .node-marker.knife { background: #b45f3b; box-shadow: 0 0 0 2px #f2e3d8; }
+        .node-marker.peak { background: #9c4f2c; width: 12px; height: 12px; }
+        .node-date {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: #ab8a64;
+        }
+        .node-title { font-size: 0.7rem; font-weight: 500; margin-top: 4px; color: #2c2418; }
+        .node-detail { font-size: 0.65rem; color: #8b735b; margin-top: 2px; }
+        .analysis-quote {
+            background: #fcf8f3;
+            border-left: 4px solid #cbaa86;
+            padding: 1.2rem 1.6rem;
+            margin: 1rem 0;
+        }
+        .analysis-quote p { font-size: 0.85rem; margin-bottom: 0.5rem; line-height: 1.45; color: #3d3327; }
+        .analysis-quote footer {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.6rem;
+            color: #b08b68;
+        }
+
+        /* 数据补充 */
+        .data-supplement {
+            margin: 1.8rem 0 1rem;
+            border-top: 1px solid #ede3d8;
+            padding-top: 1.2rem;
+        }
+        .data-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #9b846b;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .metric-item {
+            margin-bottom: 1rem;
+        }
+        .metric-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            color: #6a5a48;
+            margin-bottom: 0.3rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        .bar-bg {
+            background: #f0e9e2;
+            height: 8px;
+            width: 100%;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            background: #b28b5e;
+            width: 0%;
+            height: 100%;
+            border-radius: 4px;
+        }
+        .inline-stat {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        .inline-stat span {
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+            background: #faf4ef;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            color: #6a4e33;
+        }
+
+        /* 启示区域 */
+        .insight-wrap {
+            background: #fefaf5;
+            padding: 1.8rem 2rem 1.5rem;
+            border: 1px solid #ece2d8;
+            margin-top: 0.5rem;
+        }
+        .insight-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem 2rem;
+            margin-top: 1rem;
+        }
+        .insight-item {
+            position: relative;
+            padding-left: 1.2rem;
+            border-left: 1px solid #e1d3c6;
+        }
+        .insight-item::before {
+            content: "◆";
+            position: absolute;
+            left: -0.65rem;
+            top: 0;
+            color: #b28b5e;
+            font-size: 0.7rem;
+        }
+        .insight-item strong { font-weight: 600; color: #3f2c1d; }
+        .insight-item p { font-size: 0.92rem; margin-top: 0.2rem; color: #54473e; }
+        .pull-quote {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #8b6f53;
+            text-align: center;
+            margin: 1.5rem 0 0.5rem;
+        }
+        .one-liner-list {
+            margin-top: 1.8rem;
+            border-top: 1px solid #ece2d8;
+            padding-top: 1.2rem;
+        }
+        .one-liner-item {
+            display: flex;
+            align-items: baseline;
+            gap: 0.6rem;
+            margin-bottom: 0.65rem;
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+            color: #4a3c30;
+            letter-spacing: 0.01em;
+        }
+        .one-liner-item .marker {
+            font-size: 0.65rem;
+            color: #b28b5e;
+        }
+
+        .footer-note {
+            margin-top: 3rem;
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            color: #b79f88;
+            border-top: 1px solid #ece2d8;
+            padding-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .dropcap:first-letter {
+            font-size: 3.2rem;
+            font-weight: 500;
+            float: left;
+            line-height: 0.8;
+            margin-right: 0.4rem;
+            color: #8f735b;
+        }
+
+        /* 分页控制：第一页整体不分页，第三部分及之后强制分页 */
+        .page-break-before {
+            page-break-before: always;
+        }
+        @media print {
+            .page-break-before {
+                page-break-before: always;
+            }
+        }
+        @media (max-width: 880px) {
+            .three-cuts { grid-template-columns: 1fr; gap: 1rem; }
+            .timeline-nodes { flex-wrap: wrap; justify-content: flex-start; gap: 1rem; }
+            .timeline-node { flex: 0 0 auto; width: 85px; }
+        }
+    </style>
+</head>
+<body>
+<div class="magazine">
+    <!-- 第一页整体容器：强制 hero + Ⅰ + Ⅱ 不拆分 -->
+    <div class="first-page-group" style="page-break-inside: avoid; break-inside: avoid;">
+        <!-- 标题区 hero（删除了多余细线，只留一条） -->
+        <div class="hero">
+            <div class="hero-sup">CRITIQUE · CASE STUDY</div>
+            <h1>西贝·预制菜风波</h1>
+            <div class="hero-sub">一场“自捅三刀”的公关灾难</div>
+            <div class="deco-line-thin" style="margin: 1rem auto;"></div>
+            <div class="hero-quote">
+                “几乎全是预制菜，还那么贵，实在是太恶心了。”<br>—— 罗永浩 · 2025.9.10
+            </div>
+        </div>
+
+        <!-- 一、背景 -->
+        <section>
+            <div class="section-header">
+                <div class="section-meta"><span class="line"></span><span>背景纵览</span><span class="line"></span></div>
+                <h2>Ⅰ · 信任裂痕 <i>&</i> 认知断层</h2>
+                <div class="section-en">THE CONTEXT OF CONTROVERSY</div>
+            </div>
+            <div class="context-text dropcap">
+                <p>2025年9月10日，罗永浩一条微博点燃舆论场：吐槽西贝“几乎全是预制菜，价格昂贵，令人恶心”。迅速登上热搜，将本就敏感的<span class="highlight-stat">“预制菜”</span>议题再度推至风口浪尖。争议并非简单的是非题——知情权的缺失：消费者高价堂食，却无从得知菜品是现制现炒还是冷冻复热；中央厨房的标准与大众认知的鸿沟：依据国标，西贝坚称“没有一道预制菜”，但消费者眼见保质期长达24个月的西兰花、冷冻酱料包，自然视其为“预制菜”。</p>
+                <p>价值与价格的错位更为刺目：人均近100元的消费，买到的却是反复复热的冻品，引发“价不配位”的广泛愤慨。在食品安全焦虑弥漫的当下，西贝被推上审判台，但后续的公关应对，却将一场本可渐息的风波，演变为教科书级的<span class="highlight-stat">“自毁式翻车”</span>。</p>
+            </div>
+        </section>
+
+        <!-- 二、自捅三刀（紧随其后） -->
+        <section>
+            <div class="section-header">
+                <div class="section-meta"><span class="line"></span><span>危机演进</span><span class="line"></span></div>
+                <h2>Ⅱ · 自捅三刀</h2>
+                <div class="section-en">THREE FATAL BLOWS</div>
+            </div>
+            <div class="three-cuts">
+                <div class="cut-card">
+                    <div class="cut-number"><span class="diamond-bullet"></span> 第一刀</div>
+                    <h3>强硬否认</h3>
+                    <h4>“我一定要起诉他”</h4>
+                    <p>董事长贾国龙在朋友圈痛斥“网络黑嘴”，坚称<span class="highlight-stat">“100%没有预制菜”</span>，扬言起诉罗永浩，并宣布开放全国后厨“自证清白”。创始人情绪化对抗，错失黄金沟通窗口，将产品争议升级为创始人与消费者的对立。</p>
+                    <div class="cut-consequence">▶ 后果：舆论从质疑菜品转向反感品牌姿态，西贝营业额两日内减少数百万，矛盾激化。</div>
+                </div>
+                <div class="cut-card">
+                    <div class="cut-number"><span class="diamond-bullet"></span> 第二刀</div>
+                    <h3>失控暴露</h3>
+                    <h4>后厨直播变“扒皮现场”</h4>
+                    <p>媒体涌入门店后厨，发现儿童餐西兰花保质期<span class="highlight-stat">24个月</span>，鸡翅9个月；烤鱼为腌制冷冻鱼，羊排为速冻生制品，甚至员工用漏勺疏通下水道。原本为证“非预制菜”，反而公开展示了一份冗长的冷冻食材清单。</p>
+                    <div class="cut-consequence">▶ 后果：“自曝家丑”坐实半成品复热质疑，管理漏洞全面暴露，信任急剧崩塌。</div>
+                </div>
+                <div class="cut-card">
+                    <div class="cut-number"><span class="diamond-bullet"></span> 第三刀</div>
+                    <h3>软文翻车</h3>
+                    <h4>“顾客虐我千百遍”</h4>
+                    <p>致歉信中使用“顾客虐我千百遍，我待顾客如初恋”，被嘲讽为年度最差公关。随后公众号发布煽情软文《7岁的毛毛：我以为再也吃不到西贝了》，以孩子视角“卖惨”，以及“吃一顿送100元券”营销，让消费者感觉被侮辱智商。</p>
+                    <div class="cut-consequence">▶ 后果：反感情绪彻底爆发，消费者从质疑产品转向抵制品牌公关，最后一道信任防线崩溃。</div>
+                </div>
+            </div>
+            <div class="pull-quote" style="margin-top: 1rem;">“自证清白”变成“自杀式澄清”</div>
+        </section>
+    </div>
+
+    <!-- 三、5S原则（强制分页） -->
+    <section class="page-break-before">
+        <div class="section-header">
+            <div class="section-meta"><span class="line"></span><span>诊断框架</span><span class="line"></span></div>
+            <h2>Ⅲ · 5S原则 • 全面溃败</h2>
+            <div class="section-en">SHOULDER · SINCERITY · SPEED · SYSTEM · STANDARD</div>
+        </div>
+        <div class="principles-grid">
+            <div class="principle-item"><div class="principle-letter">S1</div><div class="principle-content"><h3>承担责任 <span class="principle-status">彻底失败</span></h3><p>贾国龙选择“宁可起诉也不认错”，将个人情绪凌驾于企业担当之上。面对核心质疑，西贝从未正面承担责任，始终回避“中央厨房半成品是否属于预制菜”这一实质争议。</p><div class="analysis-detail">典型缺失：开放后厨暴露大量冷冻食材，依然未承认供应链透明度缺失，试图将责任归咎于“媒体恶意炒作”。</div></div></div>
+            <div class="principle-item"><div class="principle-letter">S2</div><div class="principle-content"><h3>真诚沟通 <span class="principle-status">彻底失败</span></h3><p>从“网络黑社会”到“顾客虐我千百遍”，西贝始终未与消费者建立共情。消费者想听的“食材真相”“改进承诺”一概缺失，换来的是辩解与卖惨。</p><div class="analysis-detail">真诚沟通的核心是对等与谦卑。西贝呈现出“对抗—掩饰—煽情”的三级跳，每一层都在拉远心理距离。</div></div></div>
+            <div class="principle-item"><div class="principle-letter">S3</div><div class="principle-content"><h3>速度第一 <span class="principle-status">虽快但错</span></h3><p>回应速度确实快（24小时内反击），但方向完全错误——情绪化对抗而非平息事态。危机公关铁律“先处理情绪再处理事实”被违背。</p><div class="analysis-detail">速度的价值取决于内容。西贝的“快”是情绪宣泄的“快”，后厨开放决策同样仓促未做风控。</div></div></div>
+            <div class="principle-item"><div class="principle-letter">S4</div><div class="principle-content"><h3>系统运行 <span class="principle-status">系统性失灵</span></h3><p>创始人个人绑架企业决策；开放后厨未经风险评估；累计支付数千万元营销服务费，却在危机时刻递上“软文煽情”方案。内部审核与危机SOP集体缺席。</p><div class="analysis-detail">暴露出“重营销、轻危机”的内部文化缺陷，任何节点都未叫停灾难性操作。</div></div></div>
+            <div class="principle-item"><div class="principle-letter">S5</div><div class="principle-content"><h3>权威证实 <span class="principle-status">严重缺失</span></h3><p>全程无任何第三方权威机构（食安检测、消保委）参与评估或背书，仅凭企业自说自话。缺乏权威支持等于将解释权完全让渡给愤怒的公众。</p><div class="analysis-detail">没有可信的第三方介入，企业任何自辩都显得苍白而傲慢。</div></div></div>
+        </div>
+        <div class="deco-line-thin" style="margin-top: 0.5rem;"></div>
+        <div style="font-size: 0.85rem; font-style: italic; margin-top: 0.3rem; color: #8f7762; text-align: right;">—— 每一步都精准踩雷，堪称危机管理负面范本</div>
+    </section>
+
+    <!-- 四、时间轴 + 补充填充（分页） -->
+    <section class="page-break-before">
+        <div class="section-header">
+            <div class="section-meta"><span class="line"></span><span>时序解剖</span><span class="line"></span></div>
+            <h2>Ⅳ · 崩塌时间线</h2>
+            <div class="section-en">CHRONOLOGY & SENTIMENT EVOLUTION</div>
+        </div>
+        <div class="timeline-stat-grid">
+            <div class="stat-card">
+                <div class="stat-number">98.93</div>
+                <div class="stat-label">舆情热度指数 MJSI</div>
+                <div class="stat-desc">炽热①级 · 在食品餐饮行业历史热度中<br>仅次于2024年“油罐车混装运输”事件。</div>
+                <div class="insight-line">多峰危机曲线：每一次错误公关均推高舆情，形成不可逆的信任崩塌。</div>
+            </div>
+            <div class="stat-card emotion-evolution">
+                <h3>情感演变 · 四阶段</h3>
+                <div class="phase-list">
+                    <div class="phase-item"><div class="phase-date">09.10-11</div><div class="phase-title">质疑 · 期待解释</div><div class="phase-desc">罗永浩发博后，公众等待西贝回应，尚未形成大规模愤怒。</div></div>
+                    <div class="phase-item"><div class="phase-date">09.12-13</div><div class="phase-title">愤怒 & 讽刺 · 自曝丑闻</div><div class="phase-desc">开放厨房后曝光冷冻西兰花(24个月)、隔夜菜等，引爆舆论。</div></div>
+                    <div class="phase-item"><div class="phase-date">09.14-15</div><div class="phase-title">失望 · 人格化对抗</div><div class="phase-desc">贾国龙“网络黑社会”言论 + 道歉信翻车，公众彻底失望。</div></div>
+                    <div class="phase-item"><div class="phase-date">09.23-25</div><div class="phase-title">厌倦 & 讽刺巅峰</div><div class="phase-desc">煽情软文《7岁的毛毛》营销翻车，信任归零。</div></div>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-horizontal">
+            <div class="timeline-track"></div>
+            <div class="timeline-nodes">
+                <div class="timeline-node"><div class="node-marker"></div><div class="node-date">09.10</div><div class="node-title">罗永浩发难</div><div class="node-detail">“全是预制菜”</div></div>
+                <div class="timeline-node"><div class="node-marker knife"></div><div class="node-date">09.11</div><div class="node-title">强硬回击</div><div class="node-detail">起诉威胁</div></div>
+                <div class="timeline-node"><div class="node-marker knife"></div><div class="node-date">09.12</div><div class="node-title">开放后厨</div><div class="node-detail">24个月西兰花</div></div>
+                <div class="timeline-node"><div class="node-marker"></div><div class="node-date">09.13-14</div><div class="node-title">黑社会言论</div><div class="node-detail">群聊截图</div></div>
+                <div class="timeline-node"><div class="node-marker peak"></div><div class="node-date">09.15</div><div class="node-title">道歉信翻车</div><div class="node-detail">“顾客虐我”</div></div>
+                <div class="timeline-node"><div class="node-marker knife"></div><div class="node-date">09.23</div><div class="node-title">软文营销</div><div class="node-detail">《7岁的毛毛》</div></div>
+            </div>
+        </div>
+        <div class="data-supplement">
+            <div class="data-title"><span class="deco-diamond"></span> 舆情扩散关键指标 · AI时序监测</div>
+            <div class="metric-item">
+                <div class="metric-label"><span>负面情感占比峰值</span><span>93%</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 93%;"></div></div>
+            </div>
+            <div class="metric-item">
+                <div class="metric-label"><span>相关话题 48h 增速</span><span>+587%</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 87%;"></div></div>
+            </div>
+            <div class="metric-item">
+                <div class="metric-label"><span>品牌信任度崩塌幅度</span><span>-74%</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 74%; background: #b5794b;"></div></div>
+            </div>
+            <div class="inline-stat">
+                <span>热搜在榜时长: 72h+</span>
+                <span>原创公众号文章: 1,280+</span>
+                <span>“预制菜”关联词云: 欺骗·价高·冷冻</span>
+            </div>
+            <div class="insight-line" style="margin-top: 1rem;">AI语义分析显示：西贝声明中“辩解性词汇”占比62%，而“道歉/共情类词汇”不足8%，直接导致情感对立螺旋。</div>
+        </div>
+        <div class="analysis-quote">
+            <p><span class="deco-diamond"></span> <strong>真诚沟通原则·彻底缺席</strong> —— 从“起诉”到“顾客虐我”，品牌从未正面回应消费者知情权与价格合理性质疑。</p>
+            <p><span class="deco-diamond"></span> <strong>速度第一原则·快但错位</strong> —— 贾国龙24小时内反击，却选择对抗而非共情，情绪螺旋恶化。</p>
+            <p><span class="deco-diamond"></span> <strong>系统运行失灵</strong> —— 累计支付乙方数千万元营销费用，却在危机时刻输出“煽情软文”及后厨直播馊主意。</p>
+            <p><span class="deco-diamond"></span> <strong>权威证实缺失</strong> —— 从未引入第三方食品安全评估，全程企业自辩，丧失公信力。</p>
+            <footer>—— 基于5S原则与AI情感时序分析 · 公关灾难深度样本</footer>
+        </div>
+    </section>
+
+    <!-- 五、启示 + 一句一行（分页） -->
+    <section class="page-break-before">
+        <div class="section-header">
+            <div class="section-meta"><span class="line"></span><span>镜鉴 · 启示录</span><span class="line"></span></div>
+            <h2>Ⅴ · 教训与前瞻</h2>
+            <div class="section-en">LESSONS FOR THE INDUSTRY</div>
+        </div>
+        <div class="insight-wrap">
+            <div class="insight-grid">
+                <div class="insight-item"><strong>创始人情绪不可绑架品牌</strong><p>贾国龙事后反省：“三个错误：正面硬刚、开放厨房、说网络黑社会”。危机时刻需隔离个人情绪。</p></div>
+                <div class="insight-item"><strong>“自证清白”姿势决定生死</strong><p>开放后厨因管理混乱反成负面素材会。任何自证都需完善风控与预案。</p></div>
+                <div class="insight-item"><strong>煽情永远无法替代实质回答</strong><p>消费者要的是真相与改进，而非“7岁毛毛”的苦情戏。偏离实质只会加重反感。</p></div>
+                <div class="insight-item"><strong>食品安全领域需要权威第三方背书</strong><p>失去独立机构信任背书，企业声明寸步难行。引入外部核查是重建信任的必选项。</p></div>
+                <div class="insight-item"><strong>速度的前提是方向正确</strong><p>西贝回应足够快，但激化对抗，将小摩擦引爆为行业级风暴。快而错不如缓而对。</p></div>
+                <div class="insight-item"><strong>公共议题的转化力即生命力</strong><p>预制菜背后是消费者知情权。西贝错失将公共议题转化为信任建设的契机。</p></div>
+            </div>
+            <div class="one-liner-list">
+                <div class="one-liner-item"><span class="marker">◇</span> 危机不是用来“赢”的，是用来“化”的。</div>
+                <div class="one-liner-item"><span class="marker">◇</span> 消费者要的是诚实的答案，不是戏剧性的表演。</div>
+                <div class="one-liner-item"><span class="marker">◇</span> 创始人社交媒体，可能是品牌最大的风险敞口。</div>
+                <div class="one-liner-item"><span class="marker">◇</span> 自证清白之前，先确保经得起放大镜审视。</div>
+                <div class="one-liner-item"><span class="marker">◇</span> 道歉信中一旦出现“但是”，真诚就已减半。</div>
+                <div class="one-liner-item"><span class="marker">◇</span> 公关不是营销的下属，而是企业的免疫系统。</div>
+            </div>
+            <div class="pull-quote" style="font-size: 1rem; margin: 1.8rem 0 0 0; text-align: left; border-left: 2px solid #cfbcab; padding-left: 1rem;">
+                真诚与谦卑，永远是危机公关最后的解药。
+            </div>
+        </div>
+    </section>
+
+    <div class="footer-note">
+        <span><span class="deco-diamond"></span> CRISIS AUTOPSY · XIBEI</span>
+        <span>◆</span>
+        <span>BRAND TRUST COLLAPSE · 2025</span>
+        <span>◇</span>
+        <span>5S PRINCIPLE · FAILURE STUDY</span>
+    </div>
+    <div class="deco-line" style="margin-top: 1.5rem; opacity: 0.4;"></div>
+    <div style="text-align: center; margin-top: 1rem; font-family: 'Inter', sans-serif; font-size: 0.65rem; letter-spacing: 2px; color: #cbbcaa;">CASE ANALYSIS · 杂志特辑 | 适合打印装订</div>
+</div>
+</body>
+</html>

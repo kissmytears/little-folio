@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园智能冷鲜驿站 · 完整项目方案</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Noto+Serif+SC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --bg-warm: #f9f7f3;
+            --text-primary: #1a1a1a;
+            --text-secondary: #3d2e1e;
+            --text-tertiary: #5c4a32;
+            --accent-green: #2d5a3f;
+            --accent-red: #8b3a3a;
+            --accent-brown: #6b4c3b;
+            --accent-dark: #1c1c1c;
+            --line: #c4b89e;
+            --line-light: #ddd6c8;
+            --line-pale: #e8e2d5;
+            --gold: #a68b5b;
+            --tag-bg: #f3efe7;
+            --white: #fefdfb;
+            --card-bg: #faf9f6;
+            --card-border: #e6e0d4;
+            --shadow: 0 2px 16px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            font-family: 'Noto Serif SC', 'Cormorant Garamond', 'Playfair Display', Georgia, 'Times New Roman', serif;
+            color: var(--text-primary);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* 极淡网格底纹 - 保留杂志感 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.012;
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(0, 0, 0, 0.5) 40px, rgba(0, 0, 0, 0.5) 41px),
+                repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(0, 0, 0, 0.4) 40px, rgba(0, 0, 0, 0.4) 41px);
+        }
+
+        .magazine-container {
+            position: relative;
+            z-index: 1;
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 50px 40px 80px;
+        }
+
+        /* ========== 顶部装饰 ========== */
+        .top-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 36px;
+            flex-wrap: wrap;
+        }
+        .top-ornament .line {
+            flex: 1;
+            height: 1px;
+            background: var(--line);
+            max-width: 100px;
+            min-width: 30px;
+        }
+        .top-ornament .diamond {
+            width: 9px;
+            height: 9px;
+            background: var(--accent-brown);
+            transform: rotate(45deg);
+            flex-shrink: 0;
+        }
+        .top-ornament .star {
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-bottom: 9px solid var(--accent-red);
+            flex-shrink: 0;
+            position: relative;
+        }
+        .top-ornament .star::after {
+            content: '';
+            position: absolute;
+            top: 2.5px;
+            left: -5px;
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 9px solid var(--accent-red);
+        }
+
+        /* ========== 英文小字标签 ========== */
+        .en-label {
+            font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent-brown);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* ========== 封面标题区 ========== */
+        .hero-section {
+            text-align: center;
+            padding: 44px 20px 56px;
+            position: relative;
+            border-bottom: 1px solid var(--line-light);
+            margin-bottom: 44px;
+        }
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 55px;
+            height: 1px;
+            background: var(--accent-brown);
+        }
+        .hero-tag {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 13px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--accent-green);
+            margin-bottom: 18px;
+        }
+        .hero-title {
+            font-family: 'Noto Serif SC', 'Playfair Display', Georgia, serif;
+            font-weight: 900;
+            font-size: 54px;
+            letter-spacing: 4px;
+            color: var(--text-primary);
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+        .hero-subtitle {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-weight: 400;
+            font-size: 18px;
+            color: var(--text-tertiary);
+            letter-spacing: 2px;
+            margin-bottom: 22px;
+        }
+        .hero-line-group {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 18px;
+        }
+        .hero-line-group .thin-line {
+            width: 70px;
+            height: 1px;
+            background: var(--line);
+        }
+        .hero-line-group .small-diamond {
+            width: 6px;
+            height: 6px;
+            background: var(--accent-red);
+            transform: rotate(45deg);
+        }
+
+        /* ========== 区块标题 ========== */
+        .section-title {
+            font-family: 'Noto Serif SC', 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            font-size: 28px;
+            letter-spacing: 3px;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-brown);
+            transform: scaleX(0.28);
+            transform-origin: left;
+            transition: transform 0.5s;
+        }
+        .section-header {
+            margin-bottom: 28px;
+        }
+        .section-header .en-label {
+            margin-bottom: 2px;
+        }
+
+        /* ========== 卡片容器 ========== */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 32px 36px;
+            margin-bottom: 36px;
+            position: relative;
+            box-shadow: var(--shadow);
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid var(--line-pale);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .card>* {
+            position: relative;
+            z-index: 1;
+        }
+        .card-accent-left {
+            border-left: 3px solid var(--accent-green);
+        }
+        .card-accent-left-red {
+            border-left: 3px solid var(--accent-red);
+        }
+        .card-accent-left-brown {
+            border-left: 3px solid var(--accent-brown);
+        }
+
+        /* ========== 角落装饰 ========== */
+        .corner-ornament-tl {
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            width: 28px;
+            height: 28px;
+            border-top: 2px solid var(--accent-brown);
+            border-left: 2px solid var(--accent-brown);
+            pointer-events: none;
+            z-index: 2;
+        }
+        .corner-ornament-br {
+            position: absolute;
+            bottom: -1px;
+            right: -1px;
+            width: 28px;
+            height: 28px;
+            border-bottom: 2px solid var(--accent-brown);
+            border-right: 2px solid var(--accent-brown);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* ========== 定义区块 ========== */
+        .definition-block {
+            text-align: center;
+            padding: 40px 28px;
+            position: relative;
+        }
+        .definition-block .big-quote {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 72px;
+            line-height: 0.5;
+            color: var(--line-light);
+            pointer-events: none;
+            user-select: none;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .definition-block .def-text {
+            font-size: 19px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: var(--text-primary);
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        .definition-block .def-en {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: var(--accent-brown);
+            margin-top: 10px;
+        }
+        .value-prop {
+            text-align: center;
+            font-weight: 600;
+            font-size: 18px;
+            letter-spacing: 2px;
+            color: var(--accent-green);
+            padding: 18px 0;
+            position: relative;
+        }
+        .value-prop::before,
+        .value-prop::after {
+            content: '';
+            display: block;
+            width: 45px;
+            height: 1px;
+            background: var(--line);
+            margin: 14px auto;
+        }
+
+        /* ========== 菱形列表 ========== */
+        .diamond-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .diamond-list li {
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 7px;
+            font-size: 13.5px;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        .diamond-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 7px;
+            width: 7px;
+            height: 7px;
+            background: var(--accent-brown);
+            transform: rotate(45deg);
+        }
+
+        /* ========== 四温区网格 ========== */
+        .temp-zone-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 22px;
+        }
+        @media (max-width: 600px) {
+            .temp-zone-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .temp-zone-item {
+            padding: 22px 20px;
+            border: 1px solid var(--card-border);
+            position: relative;
+            background: var(--white);
+            transition: all 0.3s;
+            box-shadow: 0 1px 6px rgba(0, 0, 0, 0.02);
+        }
+        .temp-zone-item:hover {
+            border-color: var(--accent-brown);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        .zone-dot-orange {
+            width: 12px;
+            height: 12px;
+            background: #d4853a;
+            border-radius: 50%;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+        .zone-dot-blue {
+            width: 12px;
+            height: 12px;
+            background: #3a5f8b;
+            border-radius: 50%;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+        .zone-dot-green {
+            width: 12px;
+            height: 12px;
+            background: #4a7c5c;
+            border-radius: 50%;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+        .zone-dot-white {
+            width: 12px;
+            height: 12px;
+            background: #c9bfa8;
+            border: 2px solid #8b7b60;
+            border-radius: 50%;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+        .zone-dot-purple {
+            width: 12px;
+            height: 12px;
+            background: #6b4e71;
+            border-radius: 50%;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+        .temp-zone-item .zone-name {
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: 2px;
+            color: var(--text-primary);
+        }
+        .temp-zone-item .zone-temp {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 12px;
+            color: var(--text-tertiary);
+            letter-spacing: 1px;
+            margin-top: 3px;
+        }
+        .temp-zone-item .zone-desc {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+            letter-spacing: 1px;
+            line-height: 1.6;
+        }
+        .temp-zone-item .zone-count {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 600;
+            font-size: 26px;
+            color: var(--accent-brown);
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            opacity: 0.55;
+        }
+
+        /* ========== 流程图 ========== */
+        .flowchart-section {
+            margin: 44px 0;
+            padding: 20px 0;
+            position: relative;
+        }
+        .flowchart-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+            position: relative;
+            padding: 16px 0;
+        }
+        .flow-step {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            width: 100%;
+            max-width: 540px;
+            position: relative;
+            padding: 8px 0;
+        }
+        .flow-step .step-number {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border: 2px solid var(--accent-brown);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--accent-brown);
+            background: var(--white);
+            position: relative;
+            z-index: 2;
+        }
+        .flow-step .step-content {
+            flex: 1;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 14px 18px;
+            position: relative;
+        }
+        .flow-step .step-content .step-title {
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: var(--text-primary);
+        }
+        .flow-step .step-content .step-detail {
+            font-size: 11.5px;
+            color: var(--text-tertiary);
+            letter-spacing: 1px;
+            margin-top: 2px;
+            font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+        }
+        .flow-connector {
+            width: 2px;
+            height: 26px;
+            background: var(--line);
+            position: relative;
+            z-index: 1;
+        }
+        .flow-connector.dashed {
+            background: none;
+            border-left: 2px dashed var(--line-light);
+        }
+        .flow-arrow {
+            width: 0;
+            height: 0;
+            border-left: 7px solid transparent;
+            border-right: 7px solid transparent;
+            border-top: 9px solid var(--accent-brown);
+            margin: 0 auto;
+        }
+
+        /* ========== 表格 ========== */
+        .magazine-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+            letter-spacing: 0.8px;
+            margin-top: 16px;
+        }
+        .magazine-table thead th {
+            border-bottom: 2px solid var(--accent-brown);
+            padding: 12px 10px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--accent-dark);
+            text-transform: uppercase;
+            font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
+        }
+        .magazine-table tbody td {
+            border-bottom: 1px solid var(--line-pale);
+            padding: 11px 10px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        .magazine-table tbody tr:hover td {
+            background: rgba(0, 0, 0, 0.015);
+        }
+        .highlight-cell {
+            font-weight: 600;
+            color: var(--accent-green);
+        }
+
+        .osborn-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            margin-top: 12px;
+        }
+        .osborn-table th {
+            background: var(--tag-bg);
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 10.5px;
+            text-transform: uppercase;
+            color: var(--accent-dark);
+            border-bottom: 1px solid var(--line);
+        }
+        .osborn-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--line-pale);
+            vertical-align: top;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+        .osborn-table .dimension {
+            font-weight: 700;
+            color: var(--accent-brown);
+            white-space: nowrap;
+            font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
+            font-style: italic;
+            font-size: 13px;
+        }
+        .check-mark {
+            color: var(--accent-green);
+            font-weight: 700;
+        }
+
+        /* ========== 财务卡片 ========== */
+        .finance-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin-top: 18px;
+        }
+        @media (max-width: 600px) {
+            .finance-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        .finance-card {
+            text-align: center;
+            padding: 22px 12px;
+            border: 1px solid var(--card-border);
+            background: var(--white);
+            box-shadow: 0 1px 8px rgba(0, 0, 0, 0.02);
+        }
+        .finance-card .fin-number {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            font-size: 36px;
+            color: var(--accent-brown);
+            letter-spacing: 1px;
+        }
+        .finance-card .fin-label {
+            font-size: 10.5px;
+            letter-spacing: 2px;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+        .finance-card .fin-sub {
+            font-size: 11px;
+            color: var(--accent-green);
+            margin-top: 2px;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+        }
+
+        /* ========== 亮点总结卡片 ========== */
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 18px;
+        }
+        @media (max-width: 600px) {
+            .highlight-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .highlight-card {
+            padding: 22px 20px;
+            border: 1px solid var(--card-border);
+            background: var(--white);
+            position: relative;
+            box-shadow: 0 1px 6px rgba(0, 0, 0, 0.02);
+        }
+        .highlight-card .hl-number {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            font-size: 40px;
+            color: var(--line-light);
+            position: absolute;
+            top: 10px;
+            right: 16px;
+            pointer-events: none;
+        }
+        .highlight-card .hl-title {
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 2px;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 1;
+        }
+        .highlight-card .hl-desc {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            letter-spacing: 1px;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========== 页脚 ========== */
+        .footer-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 56px;
+            padding-top: 28px;
+            border-top: 1px solid var(--line-light);
+            flex-wrap: wrap;
+        }
+        .footer-ornament .f-line {
+            width: 36px;
+            height: 1px;
+            background: var(--line);
+        }
+        .footer-ornament .f-diamond {
+            width: 7px;
+            height: 7px;
+            background: var(--accent-red);
+            transform: rotate(45deg);
+        }
+        .footer-note {
+            text-align: center;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--line);
+            margin-top: 12px;
+            text-transform: uppercase;
+        }
+
+        /* ========== 分隔线装饰 ========== */
+        .section-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 36px 0;
+        }
+        .section-divider .div-line {
+            width: 50px;
+            height: 1px;
+            background: var(--line-light);
+        }
+        .section-divider .div-dot {
+            width: 4px;
+            height: 4px;
+            background: var(--accent-brown);
+            border-radius: 50%;
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 768px) {
+            .magazine-container {
+                padding: 24px 16px 40px;
+            }
+            .hero-title {
+                font-size: 32px;
+                letter-spacing: 2px;
+            }
+            .hero-subtitle {
+                font-size: 14px;
+            }
+            .section-title {
+                font-size: 21px;
+                letter-spacing: 1px;
+            }
+            .card {
+                padding: 20px 16px;
+            }
+            .flow-step {
+                gap: 10px;
+            }
+            .flow-step .step-number {
+                width: 34px;
+                height: 34px;
+                font-size: 15px;
+            }
+            .flow-step .step-content {
+                padding: 10px 12px;
+            }
+            .magazine-table,
+            .osborn-table {
+                font-size: 10px;
+            }
+            .magazine-table thead th,
+            .osborn-table th {
+                padding: 7px 5px;
+                font-size: 8.5px;
+                letter-spacing: 1px;
+            }
+            .magazine-table tbody td,
+            .osborn-table td {
+                padding: 7px 5px;
+                font-size: 9.5px;
+            }
+            .finance-card .fin-number {
+                font-size: 24px;
+            }
+            .highlight-grid {
+                grid-template-columns: 1fr;
+            }
+            .temp-zone-grid {
+                grid-template-columns: 1fr;
+            }
+            .finance-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="magazine-container">
+
+        <!-- ==================== 顶部装饰 ==================== -->
+        <div class="top-ornament">
+            <span class="line"></span>
+            <span class="diamond"></span>
+            <span class="line"></span>
+            <span class="star"></span>
+            <span class="line"></span>
+            <span class="diamond"></span>
+            <span class="line"></span>
+        </div>
+
+        <!-- ==================== 封面标题区 ==================== -->
+        <header class="hero-section">
+            <div class="hero-tag">Campus Intelligent Cold Chain Hub</div>
+            <h1 class="hero-title">校园智能<br>冷鲜驿站</h1>
+            <p class="hero-subtitle">四温区模块化自提柜系统 &middot; 食物零浪费社区</p>
+            <div class="hero-line-group">
+                <span class="thin-line"></span>
+                <span class="small-diamond"></span>
+                <span class="thin-line"></span>
+            </div>
+        </header>
+
+        <!-- ==================== 产品定义 ==================== -->
+        <section class="definition-block card" style="border:1px solid var(--card-border); background:var(--card-bg);">
+            <span class="big-quote">&ldquo;</span>
+            <p class="def-text">集四温区包裹自提、共享格暂存、<br>食物交换社区于一体的<br>智能柜系统</p>
+            <p class="def-en">Fresh &middot; Frozen &middot; Warm &middot; Cool<br>All in One Modular Hub</p>
+            <p class="value-prop">让每一份食物，在对的温度，<br>被对的人，在对的时间取走。</p>
+        </section>
+
+        <!-- ==================== 选题背景 ==================== -->
+        <section style="margin-top:44px;">
+            <div class="section-header">
+                <span class="en-label">Background &amp; Pain Points</span>
+                <h2 class="section-title">选题背景</h2>
+            </div>
+            <div class="card card-accent-left">
+                <div class="corner-ornament-tl"></div>
+                <ul class="diamond-list">
+                    <li><strong>时间错配</strong> — 外卖到了人在上课，下课饭已凉；生鲜上午到下午取，酸奶已变常温</li>
+                    <li><strong>错拿丢失</strong> — 普通外卖架无身份验证，错拿、偷拿频发，纠纷不断</li>
+                    <li><strong>温控缺失</strong> — 冰淇淋融化、速冻水饺解冻、热饮变冷，食物变质浪费严重</li>
+                    <li><strong>存储需求</strong> — 学生买蛋糕、药品、实验样本，宿舍无冰箱，无处暂存</li>
+                </ul>
+                <div class="corner-ornament-br"></div>
+            </div>
+            <p style="font-size:12px; color:var(--text-tertiary); letter-spacing:1px; margin-top:8px; text-align:right; font-family:'Cormorant Garamond',Georgia,serif; font-style:italic;">
+                三维矩阵筛选：用户需求强度 × 技术可行性 × 商业潜力
+            </p>
+        </section>
+
+        <!-- ==================== 四温区设计 ==================== -->
+        <section style="margin-top:44px;">
+            <div class="section-header">
+                <span class="en-label">Four-Zone Modular Design</span>
+                <h2 class="section-title">四温区模块化设计</h2>
+            </div>
+            <p style="font-size:12.5px; color:var(--text-tertiary); letter-spacing:1px; margin-bottom:8px;">
+                采用单元拼接式架构，最小6格即可启动试点，标准配置22格覆盖全场景冷鲜需求。各温区物理隔离，独立控温。
+            </p>
+            <div class="temp-zone-grid">
+                <div class="temp-zone-item">
+                    <span class="zone-count">12</span>
+                    <span class="zone-dot-white"></span><span class="zone-name">保鲜格</span>
+                    <div class="zone-temp">0&ndash;4&deg;C &middot; Fresh Zone</div>
+                    <div class="zone-desc">果蔬、乳制品、蛋糕、沙拉、便当<br>主力温区，占总量50%，透明视窗</div>
+                </div>
+                <div class="temp-zone-item">
+                    <span class="zone-count">4</span>
+                    <span class="zone-dot-blue"></span><span class="zone-name">冷冻格</span>
+                    <div class="zone-temp">&minus;18&deg;C &middot; Frozen Zone</div>
+                    <div class="zone-desc">冰淇淋、速冻水饺、预包装冰品<br>厚隔热门，快速锁冷，蓝色标识</div>
+                </div>
+                <div class="temp-zone-item">
+                    <span class="zone-count">3</span>
+                    <span class="zone-dot-orange"></span><span class="zone-name">保温格</span>
+                    <div class="zone-temp">55&plusmn;3&deg;C &middot; Warm Zone</div>
+                    <div class="zone-desc">外卖热餐、冬季热饮、保温便当<br>PTC陶瓷加热，橙色标识，恒温不干燥</div>
+                </div>
+                <div class="temp-zone-item">
+                    <span class="zone-count">3</span>
+                    <span class="zone-dot-green"></span><span class="zone-name">冷藏格</span>
+                    <div class="zone-temp">0&ndash;4&deg;C &middot; Cool Zone</div>
+                    <div class="zone-desc">外卖冷饮、寿司、凉皮、需冷藏药品<br>独立于保温格，避免串味</div>
+                </div>
+                <div class="temp-zone-item" style="grid-column: 1 / -1;">
+                    <span class="zone-count">2</span>
+                    <span class="zone-dot-purple"></span><span class="zone-name">共享格 &mdash; 食光分享站</span>
+                    <div class="zone-temp">0&ndash;4&deg;C &middot; Sharing Zone</div>
+                    <div class="zone-desc">个人预约暂存 + 食物交换社区。分享者获积分，领取者积分兑换，全程追溯，每次关门自动紫外消毒</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 产品详细设计 ==================== -->
+        <section style="margin-top:44px;">
+            <div class="section-header">
+                <span class="en-label">Product Detail Design</span>
+                <h2 class="section-title">产品详细设计</h2>
+            </div>
+
+            <!-- 硬件技术方案 -->
+            <div class="card card-accent-left-brown">
+                <div class="corner-ornament-tl"></div>
+                <h3 style="font-weight:700; font-size:15px; letter-spacing:2px; color:var(--accent-brown); margin-bottom:14px;">硬件技术方案</h3>
+                <table class="magazine-table" style="margin-top:0;">
+                    <thead>
+                        <tr><th>组件</th><th>方案</th><th>说明</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>制冷系统</strong></td><td>压缩机制冷 + 半导体制冷辅助</td><td>保鲜/冷冻用压缩机，冷藏用半导体，成熟稳定</td></tr>
+                        <tr><td><strong>加热系统</strong></td><td>PTC陶瓷加热片 + 温度传感器</td><td>恒温55℃，不过热不干燥，功耗低</td></tr>
+                        <tr><td><strong>锁控系统</strong></td><td>电磁锁 + 物联网控制器</td><td>远程开锁，状态实时上报，断电自动锁死</td></tr>
+                        <tr><td><strong>消毒系统</strong></td><td>紫外线LED灯带</td><td>每次关门后自动照射3分钟，安全无残留</td></tr>
+                        <tr><td><strong>识别系统</strong></td><td>二维码扫描 + 双目摄像头</td><td>支持校园码、微信、人脸识别，离线缓存开锁</td></tr>
+                        <tr><td><strong>网络</strong></td><td>4G模块 + WiFi双通道</td><td>断网时可离线模式缓存开门指令</td></tr>
+                        <tr><td><strong>柜体</strong></td><td>模块化拼接，可锁止万向轮</td><td>最小6格启动，支持流动柜扩展</td></tr>
+                    </tbody>
+                </table>
+                <div class="corner-ornament-br"></div>
+            </div>
+
+            <!-- 软件系统功能 -->
+            <div class="card" style="border-left:3px solid var(--accent-green);">
+                <h3 style="font-weight:700; font-size:15px; letter-spacing:2px; color:var(--accent-green); margin-bottom:14px;">软件系统功能</h3>
+                <table class="magazine-table" style="margin-top:0;">
+                    <thead>
+                        <tr><th>端侧</th><th>功能模块</th><th>说明</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td rowspan="5" style="font-weight:700; color:var(--accent-brown);">用户端<br>（小程序/APP）</td>
+                            <td>取件</td><td>扫码/刷脸 → 格口亮灯解锁 → 关门自动计时结算</td></tr>
+                        <tr><td>寄件/暂存</td><td>预约共享格 → 选择温区 → 扫码存取 → 按小时计费</td></tr>
+                        <tr><td>冰品商城</td><td>基础冰0.1元/杯，会员每日免费1杯；特调冰球0.5元/份</td></tr>
+                        <tr><td>食光分享站</td><td>发起分享 → 上架 → 他人积分兑换 → 扫码领取</td></tr>
+                        <tr><td>配方墙</td><td>上传饮品搭配 → 点赞评论 → 月度评选奖励会员</td></tr>
+                        <tr><td rowspan="4" style="font-weight:700; color:var(--accent-brown);">管理后台</td>
+                            <td>格口管理</td><td>实时状态监控、远程开锁、故障报警</td></tr>
+                        <tr><td>温控监控</td><td>各温区实时温度显示、异常自动报警</td></tr>
+                        <tr><td>订单管理</td><td>存取记录、超时记录、收费明细</td></tr>
+                        <tr><td>消毒记录</td><td>每次关门后消毒状态记录，可追溯</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== 操作流程图 ==================== -->
+        <section class="flowchart-section" style="margin-top:44px;">
+            <div class="section-header">
+                <span class="en-label">User Journey Flowchart</span>
+                <h2 class="section-title">用户取件流程</h2>
+            </div>
+            <div class="flowchart-container">
+                <div class="flow-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">收到推送通知</div>
+                        <div class="step-detail">APP / 短信 / 校园码消息同步送达</div>
+                    </div>
+                </div>
+                <div class="flow-connector"></div>
+                <div class="flow-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">到达冷鲜驿站</div>
+                        <div class="step-detail">宿舍楼大厅 / 食堂入口 / 教学楼架空层，24h可用</div>
+                    </div>
+                </div>
+                <div class="flow-connector"></div>
+                <div class="flow-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">扫码 / 刷脸验证</div>
+                        <div class="step-detail">支持校园码、微信扫码、双目摄像头人脸识别</div>
+                    </div>
+                </div>
+                <div class="flow-connector dashed"></div>
+                <div class="flow-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">屏幕显示包裹列表</div>
+                        <div class="step-detail">保温格×1 / 冷冻格×1 — 点击取件，对应格口亮灯</div>
+                    </div>
+                </div>
+                <div class="flow-connector"></div>
+                <div class="flow-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <div class="step-title">格口解锁，取出物品</div>
+                        <div class="step-detail">电磁锁自动弹开，LED灯带引导，关门自动计时结算</div>
+                    </div>
+                </div>
+                <div class="flow-connector dashed"></div>
+                <div class="flow-step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <div class="step-title">消毒 + 消费记录</div>
+                        <div class="step-detail">紫外消毒自动开启3分钟，超时阶梯计费，记录推送至手机</div>
+                    </div>
+                </div>
+                <div class="flow-arrow"></div>
+                <p style="text-align:center; font-family:'Playfair Display',Georgia,serif; font-style:italic; font-size:12px; color:var(--accent-green); letter-spacing:2px; margin-top:6px;">Complete</p>
+            </div>
+        </section>
+
+        <!-- ==================== 收费模式 ==================== -->
+        <section style="margin-top:44px;">
+            <div class="section-header">
+                <span class="en-label">Pricing Strategy</span>
+                <h2 class="section-title">收费模式</h2>
+            </div>
+            <div class="card" style="overflow-x:auto;">
+                <table class="magazine-table">
+                    <thead>
+                        <tr><th>温区类型</th><th>免费时长</th><th>超时费率</th><th>单日封顶</th><th>会员权益（9.9元/月）</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>保鲜格</strong> 0-4°C</td><td>15分钟</td><td>0.5元/小时</td><td>5元</td><td>每日免费1小时</td></tr>
+                        <tr><td><strong>冷冻格</strong> -18°C</td><td>15分钟</td><td>0.5元/小时</td><td>5元</td><td>每日免费1小时</td></tr>
+                        <tr><td><strong>保温格</strong> 55°C</td><td>30分钟</td><td>0.5元/小时</td><td>3元</td><td class="highlight-cell">免费延长至45分钟</td></tr>
+                        <tr><td><strong>冷藏格</strong> 0-4°C</td><td>30分钟</td><td>0.5元/小时</td><td>3元</td><td class="highlight-cell">免费延长至45分钟</td></tr>
+                        <tr><td><strong>共享格</strong></td><td>—</td><td>1元/小时</td><td>10元</td><td>每日免费30分钟</td></tr>
+                        <tr><td><strong>基础冰</strong>（预包装）</td><td colspan="3">0.1元/杯 · 会员每日免费1杯 · 特调冰球0.5元/份</td><td class="highlight-cell">引流爆品</td></tr>
+                    </tbody>
+                </table>
+                <p style="font-size:11px; color:var(--text-tertiary); letter-spacing:1px; margin-top:10px; font-family:'Cormorant Garamond',Georgia,serif; font-style:italic;">
+                    其他收入：合作商家入驻费 + 柜体广告位 + 数据增值服务
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== 奥斯本检核表 ==================== -->
+        <section style="margin-top:44px;">
+            <div class="section-header">
+                <span class="en-label">Osborn Checklist Application</span>
+                <h2 class="section-title">奥斯本检核表法</h2>
+            </div>
+            <p style="font-size:12.5px; color:var(--text-tertiary); letter-spacing:1px; margin-bottom:12px;">
+                运用奥斯本九维度检核表对原始概念进行系统优化，其中<strong style="color:var(--accent-red);">最关键的一步取舍</strong>是将内置制冰机替换为预包装冰品+冷冻格存储，规避了卫生许可与运维难题。
+            </p>
+            <div class="card" style="overflow-x:auto;">
+                <table class="osborn-table">
+                    <thead>
+                        <tr><th>维度</th><th>原始概念</th><th>优化方案</th><th>落地判断</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="dimension">能否他用？</td><td>仅存放包裹</td><td>增加「食光分享站」+ 共享冷藏格</td><td class="check-mark">&#10003; 可行</td></tr>
+                        <tr><td class="dimension">能否借用？</td><td>类似快递柜</td><td>借用自动售货机逻辑，设「一分钱冰」引流</td><td class="check-mark">&#10003; 可行</td></tr>
+                        <tr><td class="dimension">能否改变？</td><td>单一冷藏</td><td>改为四温区模块化（保鲜/冷冻/保温/冷藏）</td><td class="check-mark">&#10003; 技术成熟</td></tr>
+                        <tr><td class="dimension">能否缩小？</td><td>必须大型整柜</td><td>单元拼接式，最小6格即可启动试点</td><td class="check-mark">&#10003; 降低门槛</td></tr>
+                        <tr><td class="dimension">能否代用？</td><td>内置制冰机</td><td style="color:var(--accent-red); font-weight:500;">代用为冷冻格+预包装冰品，由合作饮品店配送</td><td class="check-mark" style="color:var(--accent-red);">&#10003; 关键取舍</td></tr>
+                        <tr><td class="dimension">能否颠倒？</td><td>人找货</td><td>远期规划与校园无人车联动，货找人</td><td style="color:var(--text-tertiary);">远期规划</td></tr>
+                        <tr><td class="dimension">能否组合？</td><td>单独柜体</td><td>与食堂净菜预定、校医院冷链药房打通</td><td class="check-mark">&#10003; 扩展方向</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== 5W2H ==================== -->
+        <section style="margin-top:44px;">
+            <div class="section-header">
+                <span class="en-label">5W2H Framework</span>
+                <h2 class="section-title">5W2H 详细设计</h2>
+            </div>
+            <div class="card card-accent-left-red">
+                <table class="magazine-table" style="margin-top:0;">
+                    <tbody>
+                        <tr><td style="font-weight:700; width:90px; color:var(--accent-brown);">What</td><td>校园智能冷鲜驿站 — 四温区自提 + 共享格 + 食物交换社区</td></tr>
+                        <tr><td style="font-weight:700; color:var(--accent-brown);">Why</td><td>解决取件时间错配、温控缺失、错拿丢失、食物浪费四大痛点</td></tr>
+                        <tr><td style="font-weight:700; color:var(--accent-brown);">Who</td><td>用户：在校学生；运营：学生团队/后勤；合作：外卖平台、生鲜电商、饮品店</td></tr>
+                        <tr><td style="font-weight:700; color:var(--accent-brown);">When</td><td>24h运行；高峰 11:30-13:00 / 17:00-19:00 / 21:00-22:30</td></tr>
+                        <tr><td style="font-weight:700; color:var(--accent-brown);">Where</td><td>宿舍楼大厅、食堂入口、教学楼架空层（固定点+后期流动柜）</td></tr>
+                        <tr><td style="font-weight:700; color:var(--accent-brown);">How</td><td>线上下单→骑手投递→分温区存储→扫码/刷脸取件→超时阶梯计费</td></tr>
+                        <tr><td style="font-weight:700; color:var(--accent-brown);">How much</td><td>初期投入约1.5万元（6格基础柜+系统），预计7.7个月回本</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== 运营方案 ==================== -->
+        <section style="margin-top:44px;">
+            <div class="section-header">
+                <span class="en-label">Operation Plan</span>
+                <h2 class="section-title">运营方案</h2>
+            </div>
+
+            <!-- 合作方 -->
+            <div class="card card-accent-left-brown">
+                <div class="corner-ornament-tl"></div>
+                <h3 style="font-weight:700; font-size:15px; letter-spacing:2px; color:var(--accent-brown); margin-bottom:12px;">合作方与分工</h3>
+                <table class="magazine-table" style="margin-top:0;">
+                    <thead><tr><th>角色</th><th>合作内容</th><th>利益分配</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>学校后勤</strong></td><td>提供场地+电源，纳入校园管理</td><td>场地费或分成</td></tr>
+                        <tr><td><strong>校内饮品店</strong></td><td>每日配送预包装特调冰球</td><td>销售额5:5分成</td></tr>
+                        <tr><td><strong>外卖平台/骑手</strong></td><td>使用驿站投递，提升配送效率</td><td>免费使用</td></tr>
+                        <tr><td><strong>生鲜电商</strong></td><td>将驿站设为校园提货点</td><td>按订单量抽成</td></tr>
+                        <tr><td><strong>学生运营团队</strong></td><td>日常运维、客服、补货</td><td>勤工俭学岗位+利润分红</td></tr>
+                    </tbody>
+                </table>
+                <div class="corner-ornament-br"></div>
+            </div>
+
+            <!-- 运维清单 + 风险管理 -->
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px;">
+                <div class="card" style="margin-bottom:0;">
+                    <h3 style="font-weight:700; font-size:14px; letter-spacing:2px; color:var(--accent-brown); margin-bottom:10px;">日常运维清单</h3>
+                    <table class="magazine-table" style="margin-top:0; font-size:11px;">
+                        <thead><tr><th>任务</th><th>频率</th><th>负责人</th></tr></thead>
+                        <tbody>
+                            <tr><td>格口清洁消毒</td><td>每日1次</td><td>值班员</td></tr>
+                            <tr><td>冰品补货</td><td>每日1次</td><td>合作饮品店</td></tr>
+                            <tr><td>温控系统检查</td><td>实时+日巡检</td><td>系统+值班员</td></tr>
+                            <tr><td>过期包裹处理</td><td>每日1次</td><td>值班员</td></tr>
+                            <tr><td>用户反馈处理</td><td>实时</td><td>客服轮值</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card" style="margin-bottom:0;">
+                    <h3 style="font-weight:700; font-size:14px; letter-spacing:2px; color:var(--accent-red); margin-bottom:10px;">风险管理</h3>
+                    <table class="magazine-table" style="margin-top:0; font-size:11px;">
+                        <thead><tr><th>风险</th><th>应对措施</th></tr></thead>
+                        <tbody>
+                            <tr><td>食品安全</td><td>仅存放包装完好食品；共享格仅预包装；每次关门紫外消毒</td></tr>
+                            <tr><td>物品丢失</td><td>全程记录开关门责任人；摄像头监控；与保卫处联动</td></tr>
+                            <tr><td>设备故障</td><td>断电自动锁死保持温度；冗余设计；厂商4h响应</td></tr>
+                            <tr><td>用户纠纷</td><td>完整存取日志可追溯；客服通道快速处理</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 财务分析 ==================== -->
+        <section style="margin-top:44px;">
+            <div class="section-header">
+                <span class="en-label">Financial Projection</span>
+                <h2 class="section-title">财务分析</h2>
+            </div>
+
+            <!-- 总览卡片 -->
+            <div class="finance-row">
+                <div class="finance-card">
+                    <div class="fin-number">&yen;15,000</div>
+                    <div class="fin-label">启动成本</div>
+                    <div class="fin-sub">6格基础柜 + 系统开发</div>
+                </div>
+                <div class="finance-card">
+                    <div class="fin-number">&yen;1,050</div>
+                    <div class="fin-label">月度运营成本</div>
+                    <div class="fin-sub">电费 + 网络 + 耗材 + 人工 + 服务器</div>
+                </div>
+                <div class="finance-card">
+                    <div class="fin-number">&yen;3,000</div>
+                    <div class="fin-label">月度收入（保守）</div>
+                    <div class="fin-sub">超时费 + 会员 + 冰品 + 共享格</div>
+                </div>
+            </div>
+
+            <!-- 详细拆分 -->
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-top:14px;">
+                <!-- 启动成本明细 -->
+                <div class="card" style="margin-bottom:0; padding:20px 16px;">
+                    <h3 style="font-weight:700; font-size:13px; letter-spacing:2px; color:var(--accent-brown); margin-bottom:8px; text-align:center;">启动成本明细</h3>
+                    <table class="magazine-table" style="font-size:10.5px; margin-top:0;">
+                        <tbody>
+                            <tr><td>6格冷鲜柜体</td><td style="text-align:right;">8,000</td></tr>
+                            <tr><td>物联网控制系统</td><td style="text-align:right;">2,000</td></tr>
+                            <tr><td>触摸屏+人脸识别</td><td style="text-align:right;">2,500</td></tr>
+                            <tr><td>小程序/后台开发</td><td style="text-align:right;">2,000</td></tr>
+                            <tr><td>安装运输+首月电费</td><td style="text-align:right;">500</td></tr>
+                            <tr style="font-weight:700; border-top:2px solid var(--accent-brown);"><td>合计</td><td style="text-align:right; color:var(--accent-brown);">15,000</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- 月度成本明细 -->
+                <div class="card" style="margin-bottom:0; padding:20px 16px;">
+                    <h3 style="font-weight:700; font-size:13px; letter-spacing:2px; color:var(--accent-brown); margin-bottom:8px; text-align:center;">月度运营成本</h3>
+                    <table class="magazine-table" style="font-size:10.5px; margin-top:0;">
+                        <tbody>
+                            <tr><td>电费</td><td style="text-align:right;">200</td></tr>
+                            <tr><td>网络费</td><td style="text-align:right;">50</td></tr>
+                            <tr><td>清洁消毒耗材</td><td style="text-align:right;">100</td></tr>
+                            <tr><td>运维人员补贴</td><td style="text-align:right;">500</td></tr>
+                            <tr><td>服务器+维护</td><td style="text-align:right;">200</td></tr>
+                            <tr style="font-weight:700; border-top:2px solid var(--accent-brown);"><td>合计</td><td style="text-align:right; color:var(--accent-brown);">1,050</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- 收入预测 -->
+                <div class="card" style="margin-bottom:0; padding:20px 16px;">
+                    <h3 style="font-weight:700; font-size:13px; letter-spacing:2px; color:var(--accent-green); margin-bottom:8px; text-align:center;">月度收入预测</h3>
+                    <table class="magazine-table" style="font-size:10.5px; margin-top:0;">
+                        <tbody>
+                            <tr><td>超时费（日均15单）</td><td style="text-align:right;">1,350</td></tr>
+                            <tr><td>会员费（100人×9.9）</td><td style="text-align:right;">990</td></tr>
+                            <tr><td>冰品销售（日均30单）</td><td style="text-align:right;">360</td></tr>
+                            <tr><td>共享格租金</td><td style="text-align:right;">300</td></tr>
+                            <tr style="font-weight:700; border-top:2px solid var(--accent-green);"><td>合计</td><td style="text-align:right; color:var(--accent-green);">3,000</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 回本周期 -->
+            <div class="card" style="text-align:center; margin-top:14px; padding:18px 20px;">
+                <p style="font-size:14px; letter-spacing:2px; color:var(--text-primary);">
+                    月利润 = <strong>&yen;3,000</strong> &minus; <strong>&yen;1,050</strong> = <strong style="color:var(--accent-green);">&yen;1,950</strong>
+                </p>
+                <p style="font-size:14px; letter-spacing:2px; color:var(--text-primary); margin-top:4px;">
+                    回本周期 = <strong>&yen;15,000</strong> &divide; <strong>&yen;1,950</strong> &asymp;
+                    <strong style="color:var(--accent-red); font-size:20px; font-family:'Playfair Display',Georgia,serif;">7.7 个月</strong>
+                </p>
+                <p style="font-size:10px; color:var(--text-tertiary); letter-spacing:1px; margin-top:4px; font-family:'Cormorant Garamond',Georgia,serif; font-style:italic;">
+                    保守估计，实际运营中会员增长与冰品引流可进一步缩短回本周期
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== 方案亮点总结 ==================== -->
+        <section style="margin-top:44px;">
+            <div class="section-header">
+                <span class="en-label">Highlights Summary</span>
+                <h2 class="section-title">方案亮点总结</h2>
+            </div>
+            <div class="highlight-grid">
+                <div class="highlight-card">
+                    <span class="hl-number">01</span>
+                    <div class="hl-title">四温区精准控温</div>
+                    <div class="hl-desc">覆盖热餐、冷饮、生鲜、冷冻全场景，行业首创外卖保温+冷藏独立分区，物理隔离杜绝串味与温变风险。</div>
+                </div>
+                <div class="highlight-card">
+                    <span class="hl-number">02</span>
+                    <div class="hl-title">「一分钱冰」引流策略</div>
+                    <div class="hl-desc">用预包装冰品替代内置制冰机，轻量化实现高粘性引流。0.1元基础冰拉新促活，特调冰球0.5元增值变现，会员每日免费领。</div>
+                </div>
+                <div class="highlight-card">
+                    <span class="hl-number">03</span>
+                    <div class="hl-title">食光分享站</div>
+                    <div class="hl-desc">将食物交换融入冷鲜柜，分享者获积分、领取者积分兑换，全程追溯+紫外消毒，践行零浪费理念，形成有温度的社区节点。</div>
+                </div>
+                <div class="highlight-card">
+                    <span class="hl-number">04</span>
+                    <div class="hl-title">模块化可复制</div>
+                    <div class="hl-desc">单元拼接式架构，最小6格即可启动试点，校园内可多点铺设。财务模型清晰，7.7个月回本，具备规模化商业价值。</div>
+                </div>
+                <div class="highlight-card" style="grid-column: 1 / -1;">
+                    <span class="hl-number">05</span>
+                    <div class="hl-title">创新方法驱动设计</div>
+                    <div class="hl-desc">奥斯本检核表推动「制冰机→预包装冰品」的关键取舍，规避卫生许可与运维难题；5W2H让概念全面落地，从模糊想法到可执行方案的完整闭环。</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 分隔装饰 ==================== -->
+        <div class="section-divider">
+            <span class="div-line"></span>
+            <span class="div-dot"></span>
+            <span class="div-line"></span>
+            <span class="div-dot"></span>
+            <span class="div-line"></span>
+        </div>
+
+        <!-- ==================== 页脚 ==================== -->
+        <div class="footer-ornament">
+            <span class="f-line"></span>
+            <span class="f-diamond"></span>
+            <span class="f-line"></span>
+            <span class="f-diamond" style="width:5px;height:5px;"></span>
+            <span class="f-line"></span>
+            <span class="f-diamond"></span>
+            <span class="f-line"></span>
+        </div>
+        <p class="footer-note">
+            Campus Intelligent Cold Chain Hub &middot; Designed with Osborn Checklist &amp; 5W2H Framework &middot; Four-Zone Modular System
+        </p>
+
+    </div>
+
+</body>
+</html>
