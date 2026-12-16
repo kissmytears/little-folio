@@ -525,15 +525,25 @@ body::before{opacity:.18;}
 /* 顶栏是本来那排；动态 / 静态目录切换只在目录页（#view-home）里，顶栏下面 */
 #view-home.active{animation:none;}
 .directory-switch{position:relative;z-index:40;display:flex;justify-content:center;padding:12px 20px 0;}
-.dir-toggle{display:inline-flex;padding:3px;border:1px solid rgba(70,72,70,.16);border-radius:999px;
-  background:rgba(255,255,255,.58);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  box-shadow:0 10px 28px -20px rgba(72,74,72,.5),inset 0 1px 0 rgba(255,255,255,.85);}
-.dir-toggle button{border:0;background:transparent;cursor:pointer;border-radius:999px;min-height:38px;padding:0 18px;
-  font-family:var(--sans);font-size:12px;font-weight:300;letter-spacing:.14em;color:var(--muted);
-  transition:background .3s,color .3s;}
-.dir-toggle button:hover{color:var(--ink);}
-.dir-toggle button.on{background:#1C1D1B;color:#F4F4F2;}
+/* 动态 / 静态：两个小字，一颗小珍珠在细线上滑到选中的那边（与 index.html 同一套） */
+.dir-toggle{position:relative;display:grid;grid-template-columns:1fr 1fr;width:164px;height:46px;}
+.dir-toggle::before{content:"";position:absolute;left:15px;right:15px;bottom:5px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(25,25,25,.30) 20%,rgba(25,25,25,.30) 80%,transparent);}
+.dir-toggle button{position:relative;z-index:1;border:0;background:transparent;cursor:pointer;
+  min-height:46px;padding:3px 0 0;text-align:center;font-family:var(--sans);font-size:11px;font-weight:300;
+  line-height:1.4;letter-spacing:.34em;text-indent:.34em;color:#92948e;transition:color .35s;}
+.dir-toggle button:hover{color:#62645f;}
+.dir-toggle button.on{color:#62645f;font-weight:400;}
+.dir-pearl{position:absolute;z-index:2;left:25%;bottom:6px;width:12px;height:12px;margin-left:-6px;
+  border-radius:50%;pointer-events:none;border:1px solid rgba(122,113,99,.28);
+  background:radial-gradient(circle at 33% 28%,#fff 0 16%,#f3f0ea 38%,#d9d3c9 70%,#b3aa9c 100%);
+  box-shadow:inset -2px -2px 3px rgba(105,97,85,.28),inset 1px 1px 2px rgba(255,255,255,.95),0 2px 4px rgba(62,59,52,.24);
+  transition:left .46s cubic-bezier(.65,0,.18,1);}
+.dir-pearl::after{content:"";position:absolute;left:2px;top:1.5px;width:3px;height:3px;border-radius:50%;
+  background:rgba(255,255,255,.95);}
+.dir-toggle[data-mode="static"] .dir-pearl{left:75%;}
 .dir-toggle button:focus-visible{outline:1px solid rgba(25,25,25,.55);outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){.dir-pearl{transition:none;}}
 main{padding-top:68px;}
 .motion-stage{height:calc(100vh - 68px);}
 @media(max-width:760px){
@@ -573,6 +583,13 @@ main{padding-top:68px;}
   .directory-switch{padding-top:10px;}
   .motion-stage{height:calc(100dvh - 56px);}
   .m-dir{min-height:calc(100dvh - 110px);}
+  /* 静态目录背景铺满：底纹从顶栏下面一直盖到屏底，切换按钮那一截也在里面，珍珠光晕固定满屏不再只占目录那一块 */
+  #view-home{min-height:calc(100dvh - 56px);
+    background:linear-gradient(175deg,#FBFBF9 0%,#F3F3F0 55%,#EFEFEC 100%);}
+  .m-dir{background:transparent;overflow:visible;}
+  .m-dir::before,.m-dir::after{position:fixed;}
+  .m-dir::before{width:112vw;height:112vw;left:-6vw;top:56px;}
+  .m-dir::after{width:82vw;height:82vw;right:-22vw;top:auto;bottom:-12vw;}
 }
 </style>
 </head>
@@ -593,9 +610,10 @@ main{padding-top:68px;}
   <!-- 首页 -->
   <section class="view active" id="view-home">
     <div class="directory-switch">
-      <div class="dir-toggle" role="group" aria-label="目录切换">
-        <button type="button" id="dynamicDir" aria-pressed="false">动态目录</button>
-        <button type="button" class="on" id="staticDir" aria-pressed="true">静态目录</button>
+      <div class="dir-toggle" data-mode="static" role="group" aria-label="目录切换">
+        <button type="button" id="dynamicDir" aria-label="动态目录" aria-pressed="false">动态</button>
+        <button type="button" class="on" id="staticDir" aria-label="静态目录" aria-pressed="true">静态</button>
+        <span class="dir-pearl" aria-hidden="true"></span>
       </div>
     </div>
     <div class="hero">
@@ -1569,21 +1587,31 @@ showRackTitle(currentCategory);
   var h=(location.hash||'').slice(1);
   /* 从动态目录点进来的作品记动态；静态目录就是本页之前做好的首页 */
   var dirMode=(!h||h==='static')?'static':'dynamic';
-  var dynamicBtn=document.getElementById('dynamicDir'), staticBtn=document.getElementById('staticDir');
+  var dynamicBtn=document.getElementById('dynamicDir'), staticBtn=document.getElementById('staticDir'),
+      dirToggle=document.querySelector('.dir-toggle'), dirTimer=null;
   function toDynamicDirectory(){
     if(window.parent!==window) window.parent.postMessage({type:'xinxin-return-directory'},'*');
     else window.location.href='../../index.html';
   }
   function setDirMode(mode){
     dirMode=mode;
+    dirToggle.dataset.mode=mode;
     dynamicBtn.classList.toggle('on',mode==='dynamic');
     staticBtn.classList.toggle('on',mode==='static');
     dynamicBtn.setAttribute('aria-pressed',mode==='dynamic'?'true':'false');
     staticBtn.setAttribute('aria-pressed',mode==='static'?'true':'false');
   }
   setDirMode(dirMode);
-  dynamicBtn.addEventListener('click',function(){ setDirMode('dynamic'); toDynamicDirectory(); });
-  staticBtn.addEventListener('click',function(){ setDirMode('static'); go('home'); });
+  /* 珍珠先滑到动态那边，再返回动态目录 */
+  dynamicBtn.addEventListener('click',function(){
+    if(dirTimer) return;
+    var wait=(dirMode==='dynamic'||window.matchMedia('(prefers-reduced-motion: reduce)').matches)?0:400;
+    setDirMode('dynamic');
+    dirTimer=setTimeout(function(){ dirTimer=null; toDynamicDirectory(); },wait);
+  });
+  staticBtn.addEventListener('click',function(){
+    clearTimeout(dirTimer); dirTimer=null; setDirMode('static'); go('home');
+  });
   document.getElementById('brandHome').addEventListener('click',function(){ setDirMode('static'); });
   document.addEventListener('click',function(e){
     if(!e.target.closest('#btnHome')) return;
