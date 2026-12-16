@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>宋食萌团 · 开封小吃毛绒系列 | 产品设计完全档案</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fef9f2;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: #4a3728;
+      line-height: 1.5;
+      padding: 20px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 720px;
+      width: 100%;
+    }
+
+    /* 头部 */
+    .header {
+      text-align: center;
+      padding: 30px 16px 24px;
+    }
+    .header .icon {
+      font-size: 48px;
+      margin-bottom: 6px;
+    }
+    .header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #5c3d2e;
+      margin-bottom: 6px;
+    }
+    .header .subtitle {
+      font-size: 15px;
+      color: #8b7355;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: #fff3e8;
+      color: #d4956b;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+
+    /* 通用卡片 */
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      border: 1px solid #f0e0d0;
+    }
+    .card h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: #5c3d2e;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      font-size: 14px;
+      color: #8b7355;
+    }
+    .info-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .info-row strong {
+      color: #4a3728;
+      font-weight: 600;
+    }
+
+    /* 角色卡片 */
+    .char-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .char-item {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      border: 1px solid #f0e0d0;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .char-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      position: relative;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .hidden-badge {
+      position: absolute;
+      bottom: -2px;
+      right: -6px;
+      background: #e85d75;
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+      font-weight: 500;
+    }
+    .char-content {
+      flex: 1;
+    }
+    .char-name {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #5c3d2e;
+    }
+    .char-food {
+      font-size: 13px;
+      color: #8b7355;
+      margin-bottom: 4px;
+    }
+    .char-quote {
+      font-size: 14px;
+      color: #c0856a;
+      font-style: italic;
+      margin-bottom: 4px;
+    }
+    .char-desc {
+      font-size: 13.5px;
+      color: #6b5848;
+      line-height: 1.6;
+    }
+    .dot-row {
+      display: flex;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    .hidden-highlight {
+      border: 2px dashed #e8a87c;
+      background: #fffbf6;
+    }
+
+    /* 设计分析 */
+    .analysis-block {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      border: 1px solid #f0e0d0;
+    }
+    .analysis-block h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: #5c3d2e;
+      margin-bottom: 12px;
+    }
+    .analysis-block p {
+      font-size: 14px;
+      color: #5f4e3c;
+      margin-bottom: 10px;
+      line-height: 1.7;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 24px 16px 8px;
+      font-size: 13px;
+      color: #c0a890;
+    }
+
+    @media (max-width: 480px) {
+      .char-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .char-avatar {
+        margin-bottom: 8px;
+      }
+      .dot-row {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 头部 -->
+  <div class="header">
+    <div class="icon">🥟</div>
+    <h1>宋食萌团</h1>
+    <p class="subtitle">开封小食萌物图鉴 · 毛绒挂件系列</p>
+    <div class="badge-row">
+      <span class="badge">开封美食</span>
+      <span class="badge">地域文化文创</span>
+      <span class="badge">毛绒盲盒</span>
+      <span class="badge">12款角色</span>
+    </div>
+  </div>
+
+  <!-- 产品概览 -->
+  <div class="card">
+    <h3>📋 系列概览</h3>
+    <div class="info-row">
+      <span><strong>产品类型</strong> 毛绒盲盒挂件</span>
+      <span><strong>角色数量</strong> 12款（11常规 + 1隐藏）</span>
+      <span><strong>隐藏概率</strong> 1:12（端盒必出隐藏款）</span>
+      <span><strong>设计风格</strong> 食物拟人化 · Q版圆滚滚 · 极简表情</span>
+      <span><strong>灵感来源</strong> 开封街头小吃 & 地域美食文化</span>
+    </div>
+  </div>
+
+  <!-- 角色列表 -->
+  <div class="char-list">
+
+    <!-- 1 包小萌 -->
+    <div class="char-item">
+      <div class="char-avatar" style="background:#fefefe;">🥟</div>
+      <div class="char-content">
+        <div class="char-name">包小萌</div>
+        <div class="char-food">原型：灌汤包</div>
+        <div class="char-quote">“刚出笼，请多关照”</div>
+        <div class="char-desc">可爱的白胖包子造型挂件。包身由纯白色短毛绒制成，顶部收口捏合成褶皱状，中央点缀一颗圆润金黄的汤汁蛋黄。底部两侧伸出棕色灯芯绒材质的短小手脚，正面绣有棕色豆豆眼、微笑嘴巴和粉色椭圆形腮红。顶部配有银色珠链挂扣，整体像刚出笼还冒着热气的小团子。</div>
+        <div class="dot-row"><span class="dot" style="background:#fafafa;"></span><span class="dot" style="background:#e8c87a;"></span><span class="dot" style="background:#c49a6c;"></span></div>
+      </div>
+    </div>
+
+    <!-- 2 小桶叽 -->
+    <div class="char-item">
+      <div class="char-avatar" style="background:#fef9e7;">🐥</div>
+      <div class="char-content">
+        <div class="char-name">小桶叽</div>
+        <div class="char-food">原型：桶子鸡</div>
+        <div class="char-quote">“歪戴帽子的小呆鸡”</div>
+        <div class="char-desc">软萌的嫩黄色小鸡造型。拥有黑色的圆眼睛、橘色立体小嘴和粉色腮红，喙微张呈O型，呆萌好奇。头上歪戴一顶深棕色木质纹理帽子，形似调料木桶，帽檐上装饰有绿色叶片、红色小浆果和金色花纹刺绣。两侧垂下金色编织挂绳，附带迷你竹编蒸笼小帽可替换佩戴。</div>
+        <div class="dot-row"><span class="dot" style="background:#f5d98b;"></span><span class="dot" style="background:#8b5e3c;"></span><span class="dot" style="background:#e8873a;"></span></div>
+      </div>
+    </div>
+
+    <!-- 3 好事花生 -->
+    <div class="char-item">
+      <div class="char-avatar" style="background:#fdf6ec;">🥜</div>
+      <div class="char-content">
+        <div class="char-name">好事花生</div>
+        <div class="char-food">原型：花生糕</div>
+        <div class="char-quote">“考试不挂，好事发生”</div>
+        <div class="char-desc">米白色方形糕点造型，边缘用深棕色绣线勾勒花边。表面装饰有逼真的棕色花生碎切片、白色小颗粒和闪亮的糖霜星星刺绣。底部有两只小短腿，正面绣有棕色豆豆眼、小巧微笑嘴巴和粉色腮红。顶部挂绳处配有一个长方形金属小牌，刻着“好事花生”字样。半眯眼满足表情，嘴角还沾着一粒花生碎。</div>
+        <div class="dot-row"><span class="dot" style="background:#f0dbb0;"></span><span class="dot" style="background:#c49a6c;"></span><span class="dot" style="background:#a0764a;"></span></div>
+      </div>
+    </div>
+
+    <!-- 4 粉duangduang -->
+    <div class="char-item">
+      <div class="char-avatar" style="background:#faf3ed;">🍮</div>
+      <div class="char-content">
+        <div class="char-name">粉duangduang</div>
+        <div class="char-food">原型：炒凉粉</div>
+        <div class="char-quote">“捏我！就现在！”</div>
+        <div class="char-desc">半透明琥珀色立方体凉粉团子，采用硅胶慢回弹材质，内部隐约可见深色纹理。表面淋有焦糖色酱汁纹理，点缀红色辣椒粒和翠绿香菜碎刺绣。两侧伸出白色小手臂，握着深棕色毛绒小锅铲。底部有四个棕色毛绒小脚，稳稳站在迷你黑色平底煎锅底座上。顶部挂绳处系着小铃铛，表情是歪嘴笑加不对称豆豆眼。</div>
+        <div class="dot-row"><span class="dot" style="background:#d4a574;"></span><span class="dot" style="background:#8b4513;"></span><span class="dot" style="background:#c0392b;"></span></div>
+      </div>
+    </div>
+
+    <!-- 5 胡小辣 -->
+    <div class="char-item">
+      <div class="char-avatar" style="background:#faf5ee;">🍲</div>
+      <div class="char-content">
+        <div class="char-name">胡小辣</div>
+        <div class="char-food">原型：胡辣汤</div>
+        <div class="char-quote">“辣是假的，暖是真的”</div>
+        <div class="char-desc">深棕色毛绒锅具造型，锅口有一圈厚实白色毛绒滚边模拟汤汁泡沫。锅内为鲜艳的橙红色汤底，漂浮着各种带笑脸的立体小食材：黑色木耳圈、绿色蔬菜、粉色肉片，以及一块带着微笑表情的白色豆腐方块。锅身外侧绣有大大的笑脸，两侧各有一个棕色毛绒小耳朵作为锅把手，顶部系着打结麻绳挂绳。</div>
+        <div class="dot-row"><span class="dot" style="background:#6b3a2a;"></span><span class="dot" style="background:#f5e6d3;"></span><span class="dot" style="background:#e8a040;"></span></div>
+      </div>
+    </div>
+
+    <!-- 6 小馍卷卷 -->
+    <div class="char-item">
+      <div class="char-avatar" style="background:#fdf8f0;">🫓</div>
+      <div class="char-content">
+        <div class="char-name">小馍卷卷</div>
+        <div class="char-food">原型：羊肉炕馍</div>
+        <div class="char-quote">“吃完就卷，卷完就睡”</div>
+        <div class="char-desc">金黄色圆形馅饼造型，饼皮表面分布着深褐色烤制斑点。一侧有破口，露出深棕色毛绒羊肉内馅。正面绣着满足的闭眼微笑表情和粉色腮红，底部有两个圆滚滚的短腿，安稳地坐在黑色迷你平底煎锅底座上。旁边放着一把迷你木质手柄小锅铲，整体呈现被咬了一口后心满意足的状态。</div>
+        <div class="dot-row"><span class="dot" style="background:#e8c87a;"></span><span class="dot" style="background:#c49a3c;"></span><span class="dot" style="background:#6b3a1f;"></span></div>
+      </div>
+    </div>
+
+    <!-- 7 炖梨崽 -->
+    <div class="char-item">
+      <div class="char-avatar" style="background:#fefcf7;">🍐</div>
+      <div class="char-content">
+        <div class="char-name">炖梨崽</div>
+        <div class="char-food">原型：冰糖熟梨</div>
+        <div class="char-quote">“秋冬治愈担当”</div>
+        <div class="char-desc">淡黄色毛绒梨子造型，顶部竖立着一根棕色梗。梨子正面镶嵌着一块透明树脂部件，内部绘制着笑脸表情和腮红，仿佛晶莹剔透的冰糖果肉。置于青花瓷风格的蓝白花纹小碗中，周围散落着红色干红枣、半透明白色冰糖块和枸杞。顶部配有蓝色缎面丝带挂绳，暖呼呼的秋冬感十足。</div>
+        <div class="dot-row"><span class="dot" style="background:#f0d890;"></span><span class="dot" style="background:#e8d0a0;"></span><span class="dot" style="background:#c0392b;"></span></div>
+      </div>
+    </div>
+
+    <!-- 8 薯泥泥 -->
+    <div class="char-item">
+      <div class="char-avatar" style="background:#fef6f0;">🍠</div>
+      <div class="char-content">
+        <div class="char-name">薯泥泥</div>
+        <div class="char-food">原型：红薯泥</div>
+        <div class="char-quote">“已融化，勿扰”</div>
+        <div class="char-desc">橙红色毛绒主体，呈融化中的慵懒趴卧姿态。表面挤着一条蜿蜒的淡黄色芝士酱，顶部点缀一片绿色薄荷叶。置于浅蓝色小碗中，碗边缘环绕一圈绿色毛绒生菜叶，两侧各插着一把浅色小木勺。弯弯笑眼搭配大面积腮红，传递被甜到的满足感，是系列里的反内卷担当。</div>
+        <div class="dot-row"><span class="dot" style="background:#e8925c;"></span><span class="dot" style="background:#f5dbb0;"></span><span class="dot" style="background:#f0c080;"></span></div>
+      </div>
+    </div>
+
+    <!-- 9 焖小鱼 -->
+    <div class="char-item">
+      <div class="char-avatar" style="background:#fef8f2;">🐟</div>
+      <div class="char-content">
+        <div class="char-name">焖小鱼</div>
+        <div class="char-food">原型：黄焖鱼</div>
+        <div class="char-quote">“小小一只，咕嘟咕嘟”</div>
+        <div class="char-desc">深酱色圆润小鱼团子，半截身子微微探起，仿佛刚从浓稠汤汁里冒头。身体主体采用酱色短毛绒，表面有细微莹润光泽，模拟酱汁包裹的焖煮质感。圆溜溜的豆豆眼、弧线微笑与粉色腮红，搭配头部刺绣的一小串气泡细节——咕嘟咕嘟，鲜活感扑面而来。底部连接深色底座模拟汤汁，与胡小辣可组成开封夜市CP。</div>
+        <div class="dot-row"><span class="dot" style="background:#5c3a2e;"></span><span class="dot" style="background:#8b5e3c;"></span><span class="dot" style="background:#f5e6d3;"></span></div>
+      </div>
+    </div>
+
+    <!-- 10 杏小满 -->
+    <div class="char-item">
+      <div class="char-avatar" style="background:#fefaf4;">🌸</div>
+      <div class="char-content">
+        <div class="char-name">杏小满</div>
+        <div class="char-food">原型：杏仁茶</div>
+        <div class="char-quote">“料比茶多，甜到满出来”</div>
+        <div class="char-desc">设计成一碗甜品的模样。主体是暖杏色毛绒碗，碗口边缘围着一圈波浪状白色毛绒奶油。碗内是米白色杏仁茶主体，表面散落着仿真杏仁片、花生碎、芝麻粒，并用粉色小花和青红丝刺绣点缀。碗身外侧绣有弯弯眯眼笑和腮红，两侧各有一个木纹质感勺子把手伸出。脸颊垂着两缕料多到溢出来的配料小穗，甜蜜满分。</div>
+        <div class="dot-row"><span class="dot" style="background:#f0d8a8;"></span><span class="dot" style="background:#c0392b;"></span><span class="dot" style="background:#27ae60;"></span></div>
+      </div>
+    </div>
+
+    <!-- 11 炸小八 -->
+    <div class="char-item">
+      <div class="char-avatar" style="background:#fef9f0;">🍗</div>
+      <div class="char-content">
+        <div class="char-name">炸小八</div>
+        <div class="char-food">原型：炸八块</div>
+        <div class="char-quote">“炸衣是我的马甲，脆是我的态度”</div>
+        <div class="char-desc">整体造型为一只金黄酥脆的炸鸡腿。肉质部分呈明黄色，表面布满深浅不一的棕色刺绣斑点，模拟逼真的油炸酥皮纹理。面部绣有弯弯笑眼和微笑嘴巴，脸颊点缀粉色椭圆形腮红，一只眼俏皮wink。末端连接一根白色绒毛骨头，骨头上同样绣有简单的眼睛嘴巴。骨头处系有红色挂绳，悬挂着小辣椒形状的毛绒配饰，顶部带绿色蒂，增添一抹微辣的俏皮感。</div>
+        <div class="dot-row"><span class="dot" style="background:#f5d940;"></span><span class="dot" style="background:#c49a3c;"></span><span class="dot" style="background:#c0392b;"></span></div>
+      </div>
+    </div>
+
+    <!-- 12 鱼小面 (隐藏款) -->
+    <div class="char-item hidden-highlight">
+      <div class="char-avatar" style="background:#fef8f4;">
+        🐟
+        <span class="hidden-badge">隐藏款</span>
+      </div>
+      <div class="char-content">
+        <div class="char-name">鱼小面 ⭐</div>
+        <div class="char-food">原型：鲤鱼焙面</div>
+        <div class="char-quote">“被子是我本体”</div>
+        <div class="char-desc">造型结合了锦鲤与焙面的元素。主体是一条橘红色毛绒锦鲤，鱼鳞、鱼鳍和尾巴边缘均有细致的金色刺绣线条。鱼身盖着米白色毛线编织的龙须面被子，蓬松柔软且有织纹褶皱，鱼尾从被子边缘探出。标志性的>_<困倦眯眼搭配满足微笑，是系列里最佛系的角色。隐藏款概率1:12，端盒12盒必出。</div>
+        <div class="dot-row"><span class="dot" style="background:#e8945c;"></span><span class="dot" style="background:#f5f0e8;"></span><span class="dot" style="background:#e8c070;"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 产品设计分析 -->
+  <div class="analysis-block">
+    <h3>🎨 产品设计分析</h3>
+    <p><strong>1. 设计语言：食物拟人化</strong><br>
+    整个系列的核心设计策略是“食物拟人化”。设计并非简单复刻食物，而是将灌汤包、桶子鸡、黄焖鱼等开封小吃的核心特征，转化为12个具有独立性格的萌系角色。通过圆滚滚的Q版造型、极简的五官系统——豆豆眼、小弧线微笑、腮红，建立统一的家族化视觉语言，让传统小吃以治愈、亲切的形态走进年轻人的日常。</p>
+    <p><strong>2. 材质触感：五感设计中的触觉优先</strong><br>
+    产品在视觉之外，更强调触觉体验。主体多采用超柔短毛绒，模拟面食软糯感；炒凉粉使用硅胶慢回弹材质，还原Q弹手感；鲤鱼焙面的被子则用毛线编织表现蓬松质地；炖梨崽的果肉部分采用透明树脂镶嵌工艺，模拟冰糖糖浆的晶莹质感。多种材质的拼接，既服务于角色辨识度，也满足了年轻群体对于解压、安抚的陪伴需求。</p>
+    <p><strong>3. 表情情绪：家族化与个性化并存</strong><br>
+    所有角色的面部都遵循统一的极简公式，但在细节上各有性格。包小萌是经典豆豆眼微笑，小桶叽是O型嘴的呆萌好奇，鱼小面是>_<的困倦佛系，炸小八则是wink歪嘴的调皮。这种统一中求变化的设计，让12个角色既像一家人，又有各自的记忆点。</p>
+    <p><strong>4. 文化转译：最小化特征锚点</strong><br>
+    每款产品只保留1-2个最核心的食物特征进行转化。例如灌汤包的开口汤汁、桶子鸡的木桶帽、花生糕的酥皮纹理与金属铭牌、杏仁茶的配料花环、黄焖鱼的酱色与气泡。这种做减法的方式，既避免了因过度写实而显老气，又确保了即便脱离文字介绍，用户也能通过视觉锚点对号入座。</p>
+    <p><strong>5. 命名系统：昵称化与场景感</strong><br>
+    命名采用小字辈+昵称化结构，如包小萌、胡小辣、焖小鱼，降低记忆门槛，拉近与年轻用户的距离。同时结合谐音梗与场景感，好事花生贴合考试祈福，薯泥泥关联慵懒日常，使得产品本身自带社交传播属性。</p>
+  </div>
+
+  <!-- 规格 -->
+  <div class="card">
+    <h3>📦 产品规格</h3>
+    <div class="info-row" style="flex-direction: column; gap: 6px;">
+      <span><strong>常规款（11款）</strong> 29.9元 / 盒</span>
+      <span><strong>隐藏款 · 鱼小面</strong> 混入盲盒，概率 1:12</span>
+      <span><strong>端盒套餐</strong> 339元 / 12盒（11常规 + 1隐藏必出）</span>
+      <span><strong>材质工艺</strong> 短毛绒 / 硅胶慢回弹 / 毛线编织 / 不织布刺绣 / 树脂配件</span>
+      <span><strong>功能场景</strong> 书包挂件 · 钥匙扣 · 解压捏捏乐 · 桌面摆件</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>宋食萌团 · 开封小食萌物图鉴</p>
+    <p>把开封的味道，挂在你书包上 🥟</p>
+  </div>
+
+</div>
+</body>
+</html>

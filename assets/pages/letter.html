@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>蓝花楹之信 - 极简留白高定版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            min-height: 660px;
+            background: transparent !important;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Songti SC", "Noto Serif SC", "STSong", "KaiTi", serif;
+            overflow: hidden;
+            perspective: 1600px;
+        }
+
+        .stage {
+            position: relative;
+            width: 430px;
+            height: 630px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform-style: preserve-3d;
+        }
+
+        .film-grain {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 200;
+            opacity: 0.11;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+            mix-blend-mode: overlay;
+        }
+
+        #petal-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 110;
+        }
+
+        .folder-assembly {
+            position: relative;
+            width: 340px;
+            height: 246px;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            margin-top: 62px;
+            animation: gentleBreeze 5.5s ease-in-out infinite;
+            transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes gentleBreeze {
+            0%, 100% { transform: translateY(0px) rotateX(4deg) rotateY(-2.5deg); }
+            50% { transform: translateY(-7px) rotateX(6.5deg) rotateY(2.5deg); }
+        }
+
+        .stage.is-active .folder-assembly {
+            animation-play-state: paused;
+            transform: translateY(78px) translateZ(-45px) rotateX(15deg) scale(0.94);
+        }
+
+        .folder-inner-back {
+            position: absolute;
+            inset: 6px 8px;
+            background:
+                linear-gradient(145deg, rgba(96, 76, 178, 0.9) 0%, rgba(134, 112, 220, 0.86) 52%, rgba(172, 152, 245, 0.9) 100%),
+                url("https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Jacaranda_mimosifolia_flowers.jpg/640px-Jacaranda_mimosifolia_flowers.jpg") center/cover no-repeat;
+            background-blend-mode: soft-light;
+            border-radius: 14px 18px 14px 14px;
+            border: 1px solid rgba(245, 240, 255, 0.7);
+            box-shadow:
+                0 26px 55px rgba(32, 18, 78, 0.35),
+                inset 0 1px 4px rgba(255, 255, 255, 0.65),
+                inset 0 -8px 22px rgba(28, 14, 68, 0.38);
+            transform: translateZ(0px);
+            overflow: hidden;
+        }
+
+        .folder-inner-back::after {
+            content: "";
+            position: absolute;
+            inset: 7px;
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            border-radius: 9px 12px 9px 9px;
+        }
+
+        .folder-tab-primary {
+            position: absolute;
+            top: -13px;
+            left: 24px;
+            width: 102px;
+            height: 22px;
+            background: linear-gradient(90deg, #6e56c8, #947ce8);
+            border-radius: 10px 12px 0 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.7);
+            transform: translateZ(-2px);
+        }
+
+        .jacaranda-bough {
+            position: absolute;
+            pointer-events: none;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        .bough-top-right {
+            top: -78px;
+            right: -58px;
+            width: 265px;
+            height: 195px;
+            transform: translateZ(9px);
+            transform-origin: 20% 80%;
+            animation: swayRightBough 4.4s ease-in-out infinite alternate;
+            filter: drop-shadow(0 10px 16px rgba(42, 26, 92, 0.26));
+        }
+
+        .bough-top-left {
+            top: -58px;
+            left: -48px;
+            width: 205px;
+            height: 162px;
+            transform: translateZ(5px);
+            transform-origin: 80% 85%;
+            animation: swayLeftBough 3.9s ease-in-out infinite alternate;
+            filter: drop-shadow(0 8px 14px rgba(42, 26, 92, 0.22));
+        }
+
+        @keyframes swayRightBough {
+            0% { transform: translateZ(9px) rotate(-1.8deg) scale(1); }
+            100% { transform: translateZ(9px) rotate(2.8deg) scale(1.02); }
+        }
+
+        @keyframes swayLeftBough {
+            0% { transform: translateZ(5px) rotate(2deg) translateY(0px); }
+            100% { transform: translateZ(5px) rotate(-2.2deg) translateY(-3.5px); }
+        }
+
+        .vintage-lace-card {
+            position: absolute;
+            top: -20px;
+            left: 46px;
+            width: 168px;
+            height: 152px;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.9) 0%, rgba(244, 238, 255, 0.78) 100%);
+            backdrop-filter: blur(2px);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            box-shadow: 0 6px 18px rgba(32, 18, 75, 0.16);
+            transform: translateZ(3px) rotate(-4deg);
+        }
+
+        .vintage-lace-card::before {
+            content: "";
+            position: absolute;
+            inset: 5px;
+            border: 1px dashed rgba(160, 138, 240, 0.42);
+            border-radius: 5px;
+        }
+
+        .botanical-photo-card {
+            position: absolute;
+            top: -16px;
+            left: 14px;
+            width: 126px;
+            height: 156px;
+            background: rgba(255, 255, 255, 0.96);
+            padding: 6px 6px 24px 6px;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.98);
+            box-shadow: 0 10px 22px rgba(25, 14, 62, 0.24);
+            transform: translateZ(6px) rotate(-9deg);
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .folder-assembly:hover .botanical-photo-card {
+            transform: translateZ(6px) translateY(-7px) rotate(-11deg);
+        }
+
+        .photo-inner-frame {
+            width: 100%;
+            height: 100%;
+            border-radius: 3px;
+            overflow: hidden;
+            background: #8a73e6;
+        }
+
+        .photo-inner-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: contrast(1.03) saturate(1.12);
+        }
+
+        .herbarium-vellum-card {
+            position: absolute;
+            top: -14px;
+            right: 16px;
+            width: 146px;
+            height: 148px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.84), rgba(240, 232, 255, 0.68));
+            backdrop-filter: blur(4px);
+            border-radius: 8px;
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 18px rgba(28, 16, 68, 0.2);
+            transform: translateZ(8px) rotate(7deg);
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+        }
+
+        .folder-assembly:hover .herbarium-vellum-card {
+            transform: translateZ(8px) translateY(-6px) rotate(9deg);
+        }
+
+        .folder-inner-pocket {
+            position: absolute;
+            left: 8px;
+            right: 8px;
+            bottom: 6px;
+            height: 140px;
+            background:
+                linear-gradient(172deg, rgba(142, 118, 238, 0.82) 0%, rgba(92, 68, 190, 0.9) 100%),
+                url("https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Jacaranda_mimosifolia_flowers.jpg/640px-Jacaranda_mimosifolia_flowers.jpg") bottom center/cover no-repeat;
+            background-blend-mode: soft-light;
+            backdrop-filter: blur(5px);
+            border-radius: 8px 8px 14px 14px;
+            border-top: 1.5px solid rgba(255, 255, 255, 0.72);
+            box-shadow:
+                0 -8px 22px rgba(28, 14, 70, 0.22),
+                inset 0 2px 10px rgba(255, 255, 255, 0.45);
+            transform: translateZ(18px);
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .folder-inner-pocket::after {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 5px 5px 10px 10px;
+        }
+
+        .folder-transparent-outer {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 22% 28%, rgba(255, 255, 255, 0.46) 0%, transparent 48%),
+                radial-gradient(circle at 82% 76%, rgba(218, 202, 255, 0.36) 0%, transparent 52%),
+                linear-gradient(135deg,
+                    rgba(255, 255, 255, 0.42) 0%,
+                    rgba(235, 225, 255, 0.14) 45%,
+                    rgba(205, 190, 255, 0.1) 65%,
+                    rgba(245, 240, 255, 0.36) 100%
+                );
+            backdrop-filter: blur(2px) saturate(125%);
+            -webkit-backdrop-filter: blur(2px) saturate(125%);
+            border-radius: 16px;
+            border: 1.5px solid rgba(255, 255, 255, 0.88);
+            box-shadow:
+                0 20px 45px rgba(32, 18, 78, 0.24),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+                inset 0 15px 28px rgba(255, 255, 255, 0.48),
+                inset 0 -12px 24px rgba(185, 165, 255, 0.22);
+            transform: translateZ(26px);
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .folder-transparent-outer::before {
+            content: "";
+            position: absolute;
+            inset: 5px;
+            border: 1px dashed rgba(255, 255, 255, 0.65);
+            border-radius: 12px;
+        }
+
+        .folder-sunlight-breeze {
+            position: absolute;
+            inset: -20%;
+            width: 140%;
+            height: 140%;
+            background:
+                radial-gradient(ellipse 95px 55px at 28% 35%, rgba(255, 255, 255, 0.5) 0%, transparent 70%),
+                radial-gradient(ellipse 115px 60px at 72% 65%, rgba(225, 210, 255, 0.42) 0%, transparent 72%);
+            mix-blend-mode: overlay;
+            animation: dappledFolderGlow 5.2s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes dappledFolderGlow {
+            0% { transform: translate(-8px, -5px) scale(0.97); opacity: 0.65; }
+            100% { transform: translate(10px, 6px) scale(1.04); opacity: 1; }
+        }
+
+        .folder-transparent-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 84px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(238, 230, 255, 0.24) 100%);
+            backdrop-filter: blur(4px);
+            border-radius: 16px 16px 50% 50% / 16px 16px 32px 32px;
+            border-bottom: 1.5px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 22px rgba(42, 28, 90, 0.14);
+            transform: translateZ(29px);
+            transform-origin: top center;
+            transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 0px;
+            pointer-events: none;
+        }
+
+        .moonstone-couture-clasp {
+            position: relative;
+            transform: translateY(15px);
+            width: 34px;
+            height: 34px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            filter: drop-shadow(0 4px 10px rgba(58, 38, 125, 0.28));
+        }
+
+        .moonstone-couture-clasp::before {
+            content: "";
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            background: radial-gradient(circle, rgba(225, 210, 255, 0.45) 0%, transparent 70%);
+            animation: claspPulse 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes claspPulse {
+            0% { transform: scale(0.92); opacity: 0.6; }
+            100% { transform: scale(1.12); opacity: 1; }
+        }
+
+        .stage.is-active .folder-transparent-flap {
+            transform: translateZ(29px) rotateX(165deg);
+        }
+
+        .letter-carrier {
+            position: absolute;
+            width: 304px;
+            height: 176px;
+            top: 50%;
+            left: 50%;
+            margin-top: -72px;
+            margin-left: -152px;
+            transform: translateZ(12px) translateY(0px) scale(0.92);
+            transform-style: preserve-3d;
+            cursor: pointer;
+            z-index: 60;
+        }
+
+        .stage.is-active .letter-carrier {
+            animation: extractToFront 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .stage.is-putting-back .letter-carrier {
+            animation: returnToFolder 0.95s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes extractToFront {
+            0% { transform: translateZ(12px) translateY(0px) scale(0.92) rotateX(0deg); }
+            42% { transform: translateZ(16px) translateY(-240px) scale(0.96) rotateX(8deg) rotateZ(-1.5deg); }
+            68% { transform: translateZ(98px) translateY(-148px) scale(1.02) rotateX(-3deg) rotateZ(0.4deg); }
+            100% { transform: translateZ(95px) translateY(-126px) scale(1.05) rotateX(0deg) rotateZ(0deg); }
+        }
+
+        @keyframes returnToFolder {
+            0% { transform: translateZ(95px) translateY(-126px) scale(1.05) rotateX(0deg); }
+            45% { transform: translateZ(20px) translateY(-232px) scale(0.95) rotateX(6deg) rotateZ(1.5deg); }
+            100% { transform: translateZ(12px) translateY(0px) scale(0.92) rotateX(0deg); }
+        }
+
+        .letter-paper {
+            position: relative;
+            width: 100%;
+            height: 172px;
+            background:
+                radial-gradient(circle at 92% 8%, rgba(208, 192, 255, 0.34) 0%, transparent 46%),
+                radial-gradient(circle at 8% 92%, rgba(220, 208, 255, 0.24) 0%, transparent 42%),
+                linear-gradient(170deg, #ffffff 0%, #fbf9ff 58%, #f4f0ff 100%);
+            border-radius: 12px;
+            border: 1.5px solid rgba(255, 255, 255, 0.96);
+            box-shadow:
+                0 10px 26px rgba(35, 20, 85, 0.2),
+                inset 0 0 28px rgba(255, 255, 255, 0.98);
+            overflow: hidden;
+            transform-origin: top center;
+            transition: height 0.85s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.85s ease;
+        }
+
+        .letter-paper.is-unfolded {
+            height: 426px;
+            box-shadow:
+                0 32px 70px rgba(25, 14, 68, 0.42),
+                0 0 30px rgba(168, 145, 255, 0.28),
+                0 0 1px rgba(255, 255, 255, 0.98),
+                inset 0 0 40px rgba(255, 255, 255, 1);
+            animation: paperGentleFloat 4.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes paperGentleFloat {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-4px); }
+        }
+
+        .letter-folded-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 172px;
+            background: linear-gradient(160deg, #ffffff 0%, #f1ebff 100%);
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform-origin: top center;
+            transition: transform 0.78s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.55s ease 0.12s;
+            border-bottom: 1px solid rgba(175, 155, 248, 0.3);
+        }
+
+        .letter-folded-flap::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 102px;
+            background: linear-gradient(180deg, rgba(168, 148, 248, 0.16), rgba(168, 148, 248, 0.02));
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+        }
+
+        .flap-v-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 104px;
+            pointer-events: none;
+        }
+
+        .letter-paper.is-unfolded .letter-folded-flap {
+            transform: rotateX(115deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .glass-floral-emblem {
+            position: relative;
+            margin-top: 18px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.95) 0%, rgba(225, 212, 255, 0.85) 55%, rgba(168, 145, 245, 0.75) 100%);
+            border: 1.5px solid #ffffff;
+            box-shadow:
+                0 6px 16px rgba(95, 72, 180, 0.22),
+                inset 0 2px 6px rgba(255, 255, 255, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .real-jacaranda-watercolor-corner {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            width: 210px;
+            height: 165px;
+            background: url("https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Jacaranda_mimosifolia_flowers.jpg/640px-Jacaranda_mimosifolia_flowers.jpg") top right / cover no-repeat;
+            opacity: 0.36;
+            mix-blend-mode: multiply;
+            filter: saturate(1.15) contrast(1.05) hue-rotate(-5deg);
+            -webkit-mask-image: radial-gradient(ellipse 95% 90% at 92% 12%, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0.45) 52%, rgba(0, 0, 0, 0) 82%);
+            mask-image: radial-gradient(ellipse 95% 90% at 92% 12%, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0.45) 52%, rgba(0, 0, 0, 0) 82%);
+            pointer-events: none;
+            z-index: 2;
+            transform-origin: top right;
+            animation: cornerBreeze 5s ease-in-out infinite alternate;
+        }
+
+        .letter-single-graceful-bough {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 225px;
+            height: 155px;
+            pointer-events: none;
+            z-index: 8;
+            transform-origin: 95% 8%;
+            animation: cornerBreeze 4.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes cornerBreeze {
+            0% { transform: rotate(-1.2deg) scale(1); }
+            100% { transform: rotate(1.5deg) scale(1.02); }
+        }
+
+        .letter-minimal-bottom-left {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            width: 95px;
+            height: 65px;
+            pointer-events: none;
+            z-index: 8;
+            opacity: 0.85;
+        }
+
+        #letter-inner-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 6;
+            opacity: 0;
+            transition: opacity 0.55s ease 0.15s;
+        }
+
+        .letter-paper.is-unfolded #letter-inner-canvas {
+            opacity: 1;
+        }
+
+        .paper-border-frame {
+            position: absolute;
+            inset: 14px;
+            border: 1px solid rgba(168, 145, 248, 0.28);
+            border-radius: 6px;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .paper-border-frame::after {
+            content: "";
+            position: absolute;
+            inset: 3px;
+            border: 0.5px solid rgba(168, 145, 248, 0.14);
+            border-radius: 4px;
+        }
+
+        .paper-crease-1, .paper-crease-2 {
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(155, 132, 240, 0.14), transparent);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .paper-crease-1 { top: 142px; }
+        .paper-crease-2 { top: 284px; }
+
+        .vintage-stamp-group {
+            position: absolute;
+            top: 18px;
+            left: 20px;
+            width: 74px;
+            height: 88px;
+            z-index: 4;
+            opacity: 0.88;
+            pointer-events: none;
+        }
+
+        .postmark {
+            position: absolute;
+            top: 12px;
+            right: -38px;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            border: 1px dashed rgba(150, 120, 220, 0.45);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: rotate(-15deg);
+        }
+
+        .postmark::before {
+            content: "";
+            position: absolute;
+            inset: 3px;
+            border-radius: 50%;
+            border: 1px solid rgba(150, 120, 220, 0.25);
+        }
+
+        .postmark-text {
+            font-family: Arial, sans-serif;
+            font-size: 6.5px;
+            color: rgba(120, 90, 190, 0.6);
+            text-align: center;
+            line-height: 1.2;
+            letter-spacing: 0.5px;
+        }
+
+        .postmark-text span {
+            font-size: 5px;
+            display: block;
+            border-top: 1px solid rgba(150, 120, 220, 0.3);
+            margin-top: 1px;
+            padding-top: 1px;
+        }
+
+        .botanical-archive-text {
+            position: absolute;
+            bottom: 32px;
+            left: 24px;
+            z-index: 4;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .archive-fr {
+            font-family: Georgia, serif;
+            font-size: 8px;
+            color: #7c76b8;
+            font-style: italic;
+            letter-spacing: 0.3px;
+            line-height: 1.4;
+        }
+
+        .archive-en {
+            font-family: "Courier New", monospace;
+            font-size: 6.5px;
+            color: #9683a4;
+            letter-spacing: 0.8px;
+            margin-top: 2px;
+        }
+
+        .letter-text-body {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0 30px;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .stagger-line {
+            opacity: 0;
+            transform: translateY(10px);
+            filter: blur(2px);
+            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.65s ease;
+        }
+
+        .letter-paper.is-unfolded .stagger-2 {
+            opacity: 1; transform: translateY(0); filter: blur(0);
+            transition-delay: 0.24s;
+        }
+
+        .letter-paper.is-unfolded .stagger-3 {
+            opacity: 1; transform: translateY(0); filter: blur(0);
+            transition-delay: 0.48s;
+        }
+
+        .letter-p {
+            margin: 0;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .line-cn {
+            font-size: 14px;
+            line-height: 2.0;
+            color: #3a355b;
+            font-weight: 500;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .line-en {
+            margin-top: 16px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 11.5px;
+            line-height: 1.85;
+            letter-spacing: 0.3px;
+            color: #6b5a8a;
+            max-width: 240px;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <svg width="0" height="0" style="position:absolute">
+        <defs>
+            <linearGradient id="petalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+                <stop offset="35%" stop-color="#d4c4ff" stop-opacity="0.78"/>
+                <stop offset="75%" stop-color="#9b78e8" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#6e56c8" stop-opacity="0.82"/>
+            </linearGradient>
+            <linearGradient id="petalGrad2" x1="20%" y1="0%" x2="80%" y2="100%">
+                <stop offset="0%" stop-color="#fbf8ff" stop-opacity="0.88"/>
+                <stop offset="50%" stop-color="#a88bff" stop-opacity="0.75"/>
+                <stop offset="100%" stop-color="#5c3ab2" stop-opacity="0.85"/>
+            </linearGradient>
+            <radialGradient id="throatLuminous" cx="50%" cy="60%" r="50%">
+                <stop offset="0%" stop-color="#fffff0" stop-opacity="0.95"/>
+                <stop offset="55%" stop-color="#ebd8ff" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#9b78e8" stop-opacity="0.1"/>
+            </radialGradient>
+            <radialGradient id="moonstoneGem" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="40%" stop-color="#f0e4ff"/>
+                <stop offset="100%" stop-color="#7d5fe8"/>
+            </radialGradient>
+            <linearGradient id="champagneSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="50%" stop-color="#e8dfff"/>
+                <stop offset="100%" stop-color="#9e8bf0"/>
+            </linearGradient>
+        </defs>
+
+        <g id="deplicate-jac-flower">
+            <path d="M -2 10 C 13 -14 9 20 -2 16.5 C 12 8 19.9 5 15.5 C 13.5 17 14.12 8.10 Z" fill="url(#petalGrad2)"/>
+            <path d="M -8 -5.5 C -1.5 16 C -2.5 -8 -6.8 -1.5 -12.2 4 C -15.8 8.5 -13.5 14.2 8.4 5.5 C 7.0 -1.5 2.5 -8.1 13 -15 Z" fill="url(#petalGrad)" stroke="rgba(255,255,255,0.65)" stroke-width="0.4"/>
+            <path d="M -14.5 0 -1.9 14.5 2 -11.8 2.5 7.6 Z" fill="url(#petalGrad2)"/>
+            <path d="M -12 0.6 -2 -3.5 -8.1 10.12 10.13 4.0 C 4.6 2 3.5 5.8 11.8" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="0.5" stroke-linecap="round"/>
+            <circle cx="0" cy="0" r="3" fill="url(#throatLuminous)"/>
+        </g>
+
+        <g id="deplicate-jac-bud">
+            <path d="M -1.4 10.19 1.9 2.78 4.82" opacity="0.85"/>
+            <path d="M -4.14 -2 9 -4.5 -1.1 2.2 4.12 -6.3 2.8 1.3 4.9 6 3.5 8.7 -1.7 -1.2" fill="#8a73e6" opacity="0.7"/>
+            <path d="M -5 5.16 6 -2.2 2.5 4.5 8.6 0 -3.8 12.3 0.62 -8.5" fill="url(#petalGrad2)"/>
+        </g>
+
+        <g id="deplicate-jac-side">
+            <path d="M 0 -10 0 6 -2 12 4 -8 -0.8 5 2.2 -5 3.5 6 8 4 2.5 7.9 4.3 1.5 6 9.2 1.3 -4.2 0.6 -3 2 -8 4 -9 6 7 10.2 -1.2" fill="none" stroke="#7d6b9d" stroke-width="0.6" stroke-linecap="round"/>
+        </g>
+
+        <g id="deplicate-fern">
+            <path d="M 0 0 Q -9.6 -12 -3.5 -21.5 Q -6.1 2.3 -2.5 -0.8 Q -9.1 -5.8 -6.2 3.5 Q -4.1 -7.5 -1.2 1.1 Q -4.4 -3.3 -3.3 -8.2 Q -2.2 0.5 0 -5" fill="none" stroke="#8a73e6" stroke-width="0.7" stroke-linecap="round"/>
+            <ellipse cx="0" cy="0" rx="2.5" ry="1.2" transform="rotate(-15)" fill="url(#petalGrad2)"/>
+            <ellipse cx="0.5" cy="-4.5" rx="2.2" ry="1.2" transform="rotate(-30)" fill="url(#petalGrad)"/>
+            <ellipse cx="1.5" cy="-8.5" rx="1.6" ry="1" transform="rotate(-45)" fill="url(#petalGrad2)"/>
+            <ellipse cx="2.2" cy="-12" rx="1.2" ry="0.8" transform="rotate(-60)" fill="url(#petalGrad)"/>
+            <ellipse cx="-2.5" cy="-3.5" rx="2.1" ry="1.1" transform="rotate(20)" fill="url(#petalGrad2)"/>
+            <ellipse cx="-4.2" cy="-7" rx="1.7" ry="0.9" transform="rotate(35)" fill="url(#petalGrad)"/>
+        </g>
+
+        <g id="deplicate-jac-cluster">
+            <use href="#deplicate-fern" transform="rotate(-8, 4) rotate(-22) scale(1.05)"/>
+            <use href="#deplicate-side" transform="translate(14, -6) rotate(18) scale(1.05)"/>
+            <use href="#deplicate-jac-bud" transform="translate(3, -12) rotate(-8)"/>
+            <use href="#deplicate-jac-side" transform="translate(6, -21) rotate(18)"/>
+            <use href="#deplicate-jac-flower" transform="translate(-7, 6) rotate(-54) scale(0.8)"/>
+            <use href="#deplicate-jac-flower" transform="translate(-18, -2) rotate(-36) scale(0.7)"/>
+            <use href="#deplicate-jac-flower" transform="translate(-7, -6) rotate(34) scale(0.7)"/>
+            <use href="#deplicate-jac-flower" transform="translate(8, -12) rotate(10) scale(0.85)"/>
+            <use href="#deplicate-jac-flower" transform="translate(-2, -21) rotate(17) scale(0.85)"/>
+            <use href="#deplicate-jac-flower" transform="translate(-12, -14) rotate(22) scale(0.85)"/>
+            <use href="#deplicate-jac-flower" transform="translate(0, -4) rotate(-18) scale(0.75)"/>
+            <use href="#deplicate-jac-flower" transform="translate(-10, -8) rotate(90) scale(0.7)"/>
+            <use href="#deplicate-jac-flower" transform="translate(-8, 10) rotate(15) scale(0.8)"/>
+            <use href="#deplicate-jac-bud" transform="translate(-3, 22) rotate(12)"/>
+        </g>
+    </svg>
+
+    <div class="stage" id="stage">
+        <div class="film-grain"></div>
+        <canvas id="petal-canvas"></canvas>
+        
+        <div class="folder-assembly" id="folderAssembly">
+            <div class="folder-tab-primary"></div>
+            <div class="folder-inner-back"></div>
+            
+            <svg class="jacaranda-bough bough-top-left" viewBox="-60 -60 160 140">
+                <path d="M72.62 Q3.22 -22 -12" fill="none" stroke="#56437a" stroke-width="2.4" stroke-linecap="round"/>
+                <use href="#j-pac-panicle-cluster" transform="translate(22, 18) rotate(-40) scale(0.88)"/>
+                <use href="#j-pac-panicle-cluster" transform="translate(-10, -4) rotate(-55) scale(0.75)"/>
+            </svg>
+            
+            <svg class="jacaranda-bough bough-top-right" viewBox="-60 -60 200 180">
+                <path d="M -72 25 Q23.0 112 -20 M23.0 75 12 120 2.6" fill="none" stroke="#523e78" stroke-width="2.8" stroke-linecap="round"/>
+                <use href="#j-pac-panicle-cluster" transform="translate(15, 22) rotate(3) scale(1.02)"/>
+                <use href="#j-pac-panicle-cluster" transform="translate(-10, 2) rotate(4) scale(1.08)"/>
+                <use href="#j-pac-panicle-cluster" transform="translate(32, 22) rotate(2) scale(0.92)"/>
+            </svg>
+            
+            <div class="vintage-lace-card"></div>
+            <div class="botanical-photo-card">
+                <div class="photo-inner-frame">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Jacaranda_mimosifolia_flowers.jpg/640px-Jacaranda_mimosifolia_flowers.jpg" alt="Jacaranda">
+                </div>
+            </div>
+            <div class="herbarium-vellum-card">
+                <svg viewBox="-40 -40 100 100" width="100%" height="100%">
+                    <use href="#deplicate-jac-flower" transform="translate(24, 34) rotate(-32) scale(1.05)"/>
+                    <use href="#deplicate-jac-side" transform="translate(38, 32) rotate(-16) scale(1.07)"/>
+                </svg>
+            </div>
+            
+            <div class="letter-carrier" id="letterCarrier">
+                <div class="letter-paper" id="letterPaper">
+                    <div class="letter-folded-flap">
+                        <svg class="flap-v-line" viewBox="0 0 304 104" preserveAspectRatio="none">
+                            <path d="M 14.0 0 L 152.0 102 L 304.0 0" fill="none" stroke="rgba(165, 142, 245, 0.38)" stroke-width="1.1"/>
+                        </svg>
+                        <div class="glass-floral-emblem">
+                            <svg width="26" height="26" viewBox="-13 -13 26 26">
+                                <path d="M 0 -9 L 5.5 3.5 -5.5 3.5 Z" fill="#eff6ff" opacity="0.9"/>
+                                <polygon points="-9, -6 0, 6 9, -6 0, -9 -6, 0 6, -9" fill="none" stroke="#9cb8ff" stroke-width="0.8"/>
+                                <circle cx="0" cy="0" r="3" fill="#a3b8ff"/>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="real-jacaranda-watercolor-corner"></div>
+                    <canvas id="letter-inner-canvas"></canvas>
+                    <div class="paper-crease-1"></div>
+                    <div class="paper-crease-2"></div>
+                    <div class="paper-border-frame"></div>
+                    
+                    <svg class="letter-single-graceful-bough" viewBox="0 0 225 155">
+                        <path d="M 65 142 88 141 16 33 20 36 27 40.2 5 63 82.6 192 M16 33 8.2 24.5 7.0 24.8 0.8 25.9 0.3 5.8 3" fill="none" stroke="#5b49a4" stroke-width="1.35" stroke-linecap="round" opacity="0.85"/>
+                        <use href="#deplicate-fern" transform="translate(118, 28) rotate(55) scale(0.95)"/>
+                        <use href="#deplicate-fern" transform="translate(168, 52) rotate(125) scale(0.95)"/>
+                        <use href="#deplicate-fern" transform="translate(210, 22) rotate(140) scale(0.92)"/>
+                        <use href="#deplicate-jac-side" transform="translate(128, 38) rotate(52) scale(0.92) opacity="0.85"/>
+                        <use href="#deplicate-jac-side" transform="translate(182, 72) rotate(-25) scale(0.95) opacity="0.85"/>
+                        <use href="#deplicate-jac-flower" transform="translate(162, 50) rotate(25) scale(1.02)"/>
+                        <use href="#deplicate-jac-flower" transform="translate(196, 35) rotate(35) scale(1.1)"/>
+                        <use href="#deplicate-jac-flower" transform="translate(190, 64) rotate(45) scale(1.05)"/>
+                        <use href="#deplicate-jac-flower" transform="translate(146, 58) rotate(92) scale(0.98)"/>
+                        <use href="#deplicate-jac-flower" transform="translate(210, 25) rotate(12) scale(0.88)"/>
+                        <use href="#deplicate-jac-bud" transform="translate(172, 28) rotate(54) scale(0.88)"/>
+                        <use href="#deplicate-jac-bud" transform="translate(105, 54) rotate(28) scale(0.88)"/>
+                        <use href="#deplicate-jac-bud" transform="translate(142, 72) rotate(12) scale(0.82)"/>
+                        <use href="#deplicate-jac-bud" transform="translate(198, 82) rotate(48) scale(0.88)"/>
+                        <use href="#deplicate-jac-bud" transform="translate(195, 72) rotate(36) scale(0.85)"/>
+                        <use href="#deplicate-jac-bud" transform="translate(215, 40) rotate(62) scale(0.88)"/>
+                        <use href="#deplicate-jac-bud" transform="translate(148, 46) rotate(68) scale(0.7) opacity="0.7"/>
+                        <use href="#deplicate-jac-bud" transform="translate(78, 34) rotate(42) scale(0.7) opacity="0.7"/>
+                    </svg>
+                    
+                    <svg class="letter-minimal-bottom-left" viewBox="0 0 95 65">
+                        <use href="#deplicate-jac-side" transform="translate(65, 42) rotate(-55) scale(0.68) opacity="0.82"/>
+                        <use href="#deplicate-jac-flower" transform="translate(48, 46) rotate(18) scale(0.68) opacity="0.72"/>
+                        <use href="#deplicate-jac-flower" transform="translate(68, 60) rotate(0) scale(0.7) opacity="0.72"/>
+                    </svg>
+                    
+                    <div class="vintage-stamp-group">
+                        <svg width="72" height="88" viewBox="0 0 74 88">
+                            <rect x="2" y="2" width="70" height="84" rx="3" fill="none" stroke="#8b7bb8" stroke-width="0.8" stroke-dasharray="3,2"/>
+                            <rect x="6" y="6" width="62" height="76" fill="#fdfbfe" opacity="0.85"/>
+                            <text x="37" y="20" font-family="Courier New, monospace" font-size="8" fill="#8b7bb8" text-anchor="middle" font-weight="bold">POSTES</text>
+                            <text x="37" y="28" font-family="Courier New, monospace" font-size="8" fill="#8b7bb8" text-anchor="middle">POSTAGE</text>
+                            <path d="M 9.40 0 46 6 20 32 54 76 40 60 68 6 14" fill="none" stroke="#a792e6" stroke-width="0.6" opacity="0.7"/>
+                            <text x="37" y="76" font-family="Courier New, monospace" font-size="7" fill="#8b7bb8" text-anchor="middle">JACARANDA</text>
+                        </svg>
+                        <div class="postmark">
+                            <div class="postmark-text">
+                                PARIS<br>
+                                2024<br>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="botanical-archive-text">
+                        <div class="archive-fr">"Sous les jacarandas en fleurs, le temps s'arrête."</div>
+                        <div class="archive-en">NO. 0524 — ARCHIVE BOTANIQUE</div>
+                    </div>
+                    
+                    <div class="letter-text-body">
+                        <p class="letter-p line-cn stagger-line stagger-2">
+                            究竟要花多长时间咀嚼生命的斑驳<br>悲哀才能适应它的酸涩<br>写孤寂。
+                        </p>
+                        <p class="letter-p line-en stagger-line stagger-3">
+                            How long does it take to chew the mottled sadness of life<br>to adapt to its sourness and loneliness?
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="folder-inner-pocket"></div>
+            <div class="folder-transparent-outer">
+                <div class="folder-sunlight-breeze"></div>
+            </div>
+            
+            <div class="folder-transparent-flap">
+                <div class="moonstone-couture-clasp">
+                    <svg width="34" height="34" viewBox="-17 -17 34 34">
+                        <polygon points="0,-15 10.6,-10.6 15,0 10.6,10.6 0,15 -10.6,10.6 -15,0 -10.6,-10.6" fill="rgba(255, 255, 255, 0.85)" stroke="url(#champagneSilver)" stroke-width="1.2"/>
+                        <circle cx="0" cy="0" r="10.5" fill="url(#moonstoneGem)" stroke="#ffffff" stroke-width="1"/>
+                        <path d="M0,-8 C0.6,-2.2,-0.6,8.0 C2.0,0.6,0.2,0.6 2.8 C-0.6,2 -2.0,0.6 -8.0 C-2,-0.6 -0.6,-2.0,-0.8 Z" fill="#ffffff"/>
+                        <circle cx="0" cy="0" r="1.6" fill="#dcd0ff"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const stage = document.getElementById('stage');
+            const folderAssembly = document.getElementById('folderAssembly');
+            const letterPaper = document.getElementById('letterPaper');
+            
+            let isOpened = false;
+            let isBusy = false;
+
+            function toggleInteraction() {
+                if (isBusy) return;
+                isBusy = true;
+
+                if (!isOpened) {
+                    // 打开流程
+                    isOpened = true;
+                    stage.classList.remove('is-putting-back');
+                    stage.classList.add('is-active');
+                    petalSystem.gustOfWind();
+
+                    setTimeout(() => {
+                        letterPaper.classList.add('is-unfolded');
+                        letterInnerFX.burstOnOpen();
+                        setTimeout(() => { isBusy = false; }, 780);
+                    }, 660);
+                } else {
+                    // 收回流程（层次分离）
+                    letterPaper.classList.remove('is-unfolded'); // 1. 触发信纸折叠 (0.78s)
+
+                    // 2. 等信纸折好后，把信纸退回槽内
+                    setTimeout(() => {
+                        stage.classList.add('is-putting-back');
+                        
+                        // 3. 等信纸完全退回槽内 (0.95s) 后，再让外层透明夹和整个文件夹合上
+                        setTimeout(() => {
+                            stage.classList.remove('is-active'); // 触发外层文件夹关上
+                            
+                            // 4. 等文件夹完全关上，结束忙碌状态
+                            setTimeout(() => {
+                                stage.classList.remove('is-putting-back');
+                                isOpened = false;
+                                isBusy = false;
+                            }, 900);
+                        }, 950);
+                    }, 800);
+                }
+            }
+            folderAssembly.addEventListener('click', toggleInteraction);
+
+            function createSharedBlossomSprites() {
+                function makeSprite(variant) {
+                    const off = document.createElement('canvas');
+                    off.width = 64;
+                    off.height = 64;
+                    const octx = off.getContext('2d');
+                    octx.translate(32, 32);
+
+                    const grad = octx.createLinearGradient(-12, -18, 12, 18);
+                    if (variant === 0) {
+                        grad.addColorStop(0, 'rgba(240, 232, 255, 0.95)');
+                        grad.addColorStop(0.45, 'rgba(156, 126, 248, 0.82)');
+                        grad.addColorStop(1, 'rgba(88, 58, 185, 0.88)');
+                    } else if (variant === 1) {
+                        grad.addColorStop(0, 'rgba(240, 232, 255, 0.92)');
+                        grad.addColorStop(0.5, 'rgba(156, 126, 248, 0.82)');
+                        grad.addColorStop(1, 'rgba(88, 58, 185, 0.88)');
+                    } else {
+                        grad.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+                        grad.addColorStop(0.5, 'rgba(195, 175, 255, 0.82)');
+                        grad.addColorStop(1, 'rgba(132, 102, 228, 0.85)');
+                    }
+                    octx.fillStyle = grad;
+                    octx.shadowColor = 'rgba(85, 58, 175, 0.2)';
+                    octx.shadowBlur = 4;
+                    
+                    if (variant < 2) {
+                        octx.beginPath();
+                        octx.moveTo(-1.8, -15);
+                        octx.bezierCurveTo(-3.5, -8, -9, -1, -14, 5);
+                        octx.bezierCurveTo(-17, 9, -14, 14.5, -9, 13.5);
+                        octx.bezierCurveTo(-6.5, 18.5, -1, 19, 0, 15.5);
+                        octx.bezierCurveTo(1, 19, 6.5, 18.5, 9, 13.5);
+                        octx.bezierCurveTo(14, 14.5, 17, 9, 14, 5);
+                        octx.bezierCurveTo(9, -1, 3.5, -8, 1.8, -15);
+                        octx.closePath();
+                        octx.fill();
+                        
+                        octx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+                        octx.lineWidth = 0.7;
+                        octx.beginPath();
+                        octx.moveTo(0, -11);
+                        octx.quadraticCurveTo(-2, 2, -4.5, 10.5);
+                        octx.moveTo(0, -11);
+                        octx.quadraticCurveTo(2, 2, 4.5, 10.5);
+                        octx.stroke();
+                    } else {
+                        octx.beginPath();
+                        octx.moveTo(0, -13);
+                        octx.bezierCurveTo(10, -6, 11, 7, 0, 14);
+                        octx.bezierCurveTo(-11, 7, -10, -6, 0, -13);
+                        octx.closePath();
+                        octx.fill();
+                    }
+                    return off;
+                }
+                return [makeSprite(0), makeSprite(1), makeSprite(2)];
+            }
+
+            const sharedSprites = createSharedBlossomSprites();
+
+            const petalSystem = (function() {
+                const canvas = document.getElementById('petal-canvas');
+                const ctx = canvas.getContext('2d', { alpha: true });
+
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const W = 430;
+                const H = 630;
+                canvas.width = W * dpr;
+                canvas.height = H * dpr;
+                ctx.scale(dpr, dpr);
+
+                const emitters = [
+                    { x: 285, y: 180, rx: 68, ry: 32 },
+                    { x: 98, y: 195, rx: 48, ry: 25 }
+                ];
+                const TOTAL_PETALS = 22;
+                const petals = [];
+
+                function createPetal(initialRandom = false) {
+                    const em = emitters[Math.floor(Math.random() * emitters.length)];
+                    const depth = Math.random();
+                    const scale = 0.32 + depth * 0.40;
+
+                    return {
+                        sprite: sharedSprites[Math.floor(Math.random() * sharedSprites.length)],
+                        x: em.x + (Math.random() - 0.5) * em.rx * 2,
+                        y: initialRandom ? (160 + Math.random() * 380) : (em.y + (Math.random() - 0.5) * em.ry * 2),
+                        scale: scale,
+                        vy: 36 + depth * 34 + Math.random() * 16,
+                        vx: -10 + Math.random() * 24,
+                        rot: Math.random() * Math.PI * 2,
+                        vRot: (Math.random() - 0.5) * 1.3,
+                        swayTime: Math.random() * 100,
+                        swayFreq: 1.3 + Math.random() * 1.1,
+                        swayAmp: 20 + Math.random() * 24,
+                        tumbleTime: Math.random() * 100,
+                        tumbleFreq: 1.7 + Math.random() * 1.4,
+                        alpha: initialRandom ? (0.4 + Math.random() * 0.5) : 0.01,
+                        maxAlpha: 0.7 + depth * 0.25,
+                        lifeY: H - 25
+                    };
+                }
+
+                for (let i = 0; i < TOTAL_PETALS; i++) petals.push(createPetal(true));
+
+                let lastTime = performance.now();
+
+                function tick(now) {
+                    const dt = Math.min((now - lastTime) / 1000, 0.05);
+                    lastTime = now;
+                    ctx.clearRect(0, 0, W, H);
+
+                    for (let i = 0; i < TOTAL_PETALS; i++) {
+                        const p = petals[i];
+                        p.swayTime += dt * p.swayFreq;
+                        p.tumbleTime += dt * p.tumbleFreq;
+
+                        const windVx = Math.cos(p.swayTime) * p.swayAmp;
+                        p.x += (p.vx + windVx) * dt;
+                        p.y += p.vy * dt;
+                        p.rot += p.vRot * dt;
+
+                        if (p.y < p.lifeY - 85) {
+                            if (p.alpha < p.maxAlpha) p.alpha = Math.min(p.maxAlpha, p.alpha + dt * 1.2);
+                        } else {
+                            p.alpha -= dt * 0.95;
+                        }
+
+                        if (p.y >= p.lifeY || p.alpha <= 0.01) {
+                            petals[i] = createPetal(false);
+                            continue;
+                        }
+
+                        const flipX = 0.55 + 0.45 * Math.sin(p.tumbleTime);
+                        const flipY = 0.75 + 0.25 * Math.cos(p.tumbleTime * 0.8);
+
+                        ctx.save();
+                        ctx.globalAlpha = Math.max(0, p.alpha);
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rot);
+                        ctx.scale(p.scale * flipX, p.scale * flipY);
+                        ctx.drawImage(p.sprite, -32, -32);
+                        ctx.restore();
+                    }
+                    requestAnimationFrame(tick);
+                }
+                requestAnimationFrame(tick);
+
+                return {
+                    gustOfWind: () => {
+                        for (let i = 0; i < 7; i++) {
+                            const np = createPetal(false);
+                            np.vy += 25;
+                            np.alpha = 0.85;
+                            petals[i] = np;
+                        }
+                    }
+                };
+            })();
+
+            const letterInnerFX = (function() {
+                const canvas = document.getElementById('letter-inner-canvas');
+                const ctx = canvas.getContext('2d', { alpha: true });
+
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const LW = 304;
+                const LH = 426;
+                canvas.width = LW * dpr;
+                canvas.height = LH * dpr;
+                ctx.scale(dpr, dpr);
+
+                const diagonalSilkRibbons = [
+                    { startX: LW - 15, startY: 55, endX: 15, endY: 285, amp: 28, speed: 0.85, phase: 0.0, alpha: 0.32, strands: 4 },
+                    { startX: LW - 10, startY: 165, endX: 25, endY: 395, amp: -24, speed: 0.72, phase: 2.2, alpha: 0.28, strands: 4 }
+                ];
+                
+                const floatingThreads = [];
+                const THREAD_COUNT = 8;
+
+                function spawnSilkThread(randomProgress = false) {
+                    return {
+                        x: randomProgress ? (35 + Math.random() * (LW - 70)) : (45 + Math.random() * (LW - 90)),
+                        y: randomProgress ? (60 + Math.random() * (LH - 110)) : (LH - 30),
+                        len: 42 + Math.random() * 45,
+                        angle: -0.75 + (Math.random() - 0.5) * 0.25,
+                        vy: -13 - Math.random() * 12,
+                        vx: 6 + Math.random() * 8,
+                        waveT: Math.random() * Math.PI * 2,
+                        waveFreq: 1.8 + Math.random() * 1.2,
+                        amp: 5 + Math.random() * 5,
+                        width: 0.9 + Math.random() * 0.9,
+                        maxAlpha: 0.52 + Math.random() * 0.3
+                    };
+                }
+
+                const innerPetals = [];
+                const INNER_PETAL_COUNT = 6;
+
+                function spawnInnerPetal(randomY = false) {
+                    const scale = 0.22 + Math.random() * 0.16;
+                    return {
+                        sprite: sharedSprites[Math.floor(Math.random() * sharedSprites.length)],
+                        x: randomY ? (40 + Math.random() * (LW - 60)) : (LW - 95 + Math.random() * 75),
+                        y: randomY ? (40 + Math.random() * (LH - 90)) : (22 + Math.random() * 45),
+                        scale: scale,
+                        vy: 18 + Math.random() * 14,
+                        vx: -12 - Math.random() * 10,
+                        rot: Math.random() * Math.PI * 2,
+                        vRot: (Math.random() - 0.5) * 1.2,
+                        swayT: Math.random() * 100,
+                        swayFreq: 1.4 + Math.random() * 1.0,
+                        swayAmp: 10 + Math.random() * 10,
+                        tumbleT: Math.random() * 100,
+                        tumbleFreq: 1.8 + Math.random() * 1.2,
+                        alpha: randomY ? (0.35 + Math.random() * 0.35) : 0.01,
+                        maxAlpha: 0.58 + Math.random() * 0.2
+                    };
+                }
+
+                for (let i = 0; i < THREAD_COUNT; i++) floatingThreads.push(spawnSilkThread(true));
+                for (let i = 0; i < INNER_PETAL_COUNT; i++) innerPetals.push(spawnInnerPetal(true));
+
+                let lastT = performance.now();
+
+                function renderInner(now) {
+                    const dt = Math.min((now - lastT) / 1000, 0.05);
+                    lastT = now;
+
+                    ctx.clearRect(0, 0, LW, LH);
+
+                    diagonalSilkRibbons.forEach(rib => {
+                        rib.phase += dt * rib.speed;
+                        for (let s = 0; s < rib.strands; s++) {
+                            const offset = (s - 1.5) * 4.5;
+                            const pShift = s * 0.25;
+
+                            const x0 = rib.startX;
+                            const y0 = rib.startY + offset + Math.sin(rib.phase + pShift) * 8;
+
+                            const xEnd = rib.endX;
+                            const yEnd = rib.endY + offset + Math.cos(rib.phase + pShift) * 8;
+
+                            const cp1x = LW * 0.65;
+                            const cp1y = y0 + (yEnd - y0) * 0.3 + Math.sin(rib.phase * 1.1 + pShift) * rib.amp;
+
+                            const cp2x = LW * 0.35;
+                            const cp2y = y0 + (yEnd - y0) * 0.7 - Math.cos(rib.phase * 0.9 + pShift) * rib.amp;
+
+                            const strandAlpha = rib.alpha * (1 - Math.abs(s - 1.5) * 0.25);
+
+                            const grad = ctx.createLinearGradient(x0, y0, xEnd, yEnd);
+                            grad.addColorStop(0, 'rgba(175, 145, 255, 0)');
+                            grad.addColorStop(0.25, `rgba(168, 138, 255, ${strandAlpha})`);
+                            grad.addColorStop(0.55, `rgba(242, 234, 255, ${strandAlpha * 1.4})`);
+                            grad.addColorStop(0.82, `rgba(152, 120, 248, ${strandAlpha})`);
+                            grad.addColorStop(1, 'rgba(152, 120, 248, 0)');
+
+                            ctx.save();
+                            ctx.beginPath();
+                            ctx.moveTo(x0, y0);
+                            ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, xEnd, yEnd);
+                            ctx.strokeStyle = grad;
+                            ctx.lineWidth = s === 1 ? 1.3 : 0.7;
+                            ctx.lineCap = 'round';
+                            ctx.stroke();
+                            ctx.restore();
+                        }
+                    });
+
+                    for (let i = 0; i < THREAD_COUNT; i++) {
+                        const th = floatingThreads[i];
+                        th.waveT += dt * th.waveFreq;
+                        th.x += th.vx * dt;
+                        th.y += th.vy * dt;
+
+                        if (th.y < 35 || th.x > LW - 15) {
+                            floatingThreads[i] = spawnSilkThread(false);
+                            continue;
+                        }
+
+                        const lifeRatio = (th.y - 35) / (LH - 65);
+                        const alpha = Math.sin(lifeRatio * Math.PI) * th.maxAlpha;
+
+                        if (alpha > 0.02) {
+                            ctx.save();
+                            ctx.translate(th.x, th.y);
+                            ctx.rotate(th.angle + Math.sin(th.waveT * 0.4) * 0.08);
+
+                            const half = th.len / 2;
+                            const c1 = Math.sin(th.waveT) * th.amp;
+                            const c2 = -Math.cos(th.waveT) * th.amp;
+
+                            const tGrad = ctx.createLinearGradient(-half, 0, half, 0);
+                            tGrad.addColorStop(0, 'rgba(165, 132, 255, 0)');
+                            tGrad.addColorStop(0.35, `rgba(162, 130, 255, ${alpha})`);
+                            tGrad.addColorStop(0.6, `rgba(255, 255, 255, ${Math.min(1, alpha * 1.25)})`);
+                            tGrad.addColorStop(1, 'rgba(142, 110, 245, 0)');
+
+                            ctx.beginPath();
+                            ctx.moveTo(-half, 0);
+                            ctx.bezierCurveTo(-half * 0.3, c1, half * 0.3, c2, half, 0);
+                            ctx.strokeStyle = tGrad;
+                            ctx.lineWidth = th.width;
+                            ctx.lineCap = 'round';
+                            ctx.shadowColor = 'rgba(162, 130, 255, 0.35)';
+                            ctx.shadowBlur = 4;
+                            ctx.stroke();
+                            ctx.restore();
+                        }
+                    }
+
+                    for (let i = 0; i < INNER_PETAL_COUNT; i++) {
+                        const p = innerPetals[i];
+                        p.swayT += dt * p.swayFreq;
+                        p.tumbleT += dt * p.tumbleFreq;
+
+                        p.x += (p.vx + Math.cos(p.swayT) * p.swayAmp) * dt;
+                        p.y += p.vy * dt;
+                        p.rot += p.vRot * dt;
+
+                        if (p.y < LH - 60) {
+                            if (p.alpha < p.maxAlpha) p.alpha = Math.min(p.maxAlpha, p.alpha + dt * 1.4);
+                        } else {
+                            p.alpha -= dt * 1.1;
+                        }
+
+                        if (p.y >= LH - 15 || p.x < 10 || p.alpha <= 0.01) {
+                            innerPetals[i] = spawnInnerPetal(false);
+                            continue;
+                        }
+
+                        const fx = 0.55 + 0.45 * Math.sin(p.tumbleT);
+                        const fy = 0.75 + 0.25 * Math.cos(p.tumbleT * 0.85);
+
+                        ctx.save();
+                        ctx.globalAlpha = Math.max(0, p.alpha);
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rot);
+                        ctx.scale(p.scale * fx, p.scale * fy);
+                        ctx.drawImage(p.sprite, -32, -32);
+                        ctx.restore();
+                    }
+                    requestAnimationFrame(renderInner);
+                }
+                requestAnimationFrame(renderInner);
+
+                return {
+                    burstOnOpen: () => {
+                        for (let i = 0; i < INNER_PETAL_COUNT; i++) {
+                            const np = spawnInnerPetal(false);
+                            np.y = 25 + Math.random() * 55;
+                            np.alpha = 0.65;
+                            innerPetals[i] = np;
+                        }
+                    }
+                };
+            })();
+        })();
+    </script>
+</body>
+</html>
